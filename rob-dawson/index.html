@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rob Dawson | Thunderhorse Tuning Owner &amp; DynoAI Developer</title>
-  <meta name="description" content="Meet Rob Dawson, owner of Thunderhorse Tuning in Utica, NY. See how he uses DynoAI to tune motorcycles and walks riders through their dyno sheets.">
+  <meta name="description" content="Rob Dawson, owner of Thunderhorse Tuning in Utica, NY, shares his path from rally racing and mechanical engineering to V-twin tuning and building DynoAI.">
   <meta name="theme-color" content="#0f0f14">
   <link rel="canonical" href="https://thunderhorsetuning.com/rob-dawson/">
   <link rel="icon" href="https://thunderhorsetuning.com/assets/logos/thunderhorse-badge-red.png">
@@ -69,23 +69,30 @@
     .bio { padding-block: clamp(3rem, 6vw, 5rem); }
     h1 { font-size: clamp(3rem, 6.6vw, 5.35rem); letter-spacing: -.035em; text-transform: uppercase; }
     .bio p { max-width: 37ch; margin-top: 1.35rem; padding-right: 1rem; color: var(--steel); font-size: clamp(1.2rem, 1.65vw, 1.44rem); line-height: 1.45; }
-    .bio a, .story a { display: inline-block; margin-top: 1.35rem; font-weight: 600; }
+    .bio a { display: inline-block; margin-top: 1.35rem; font-weight: 600; }
     .portrait { position: relative; align-self: stretch; min-height: clamp(26rem, 40vw, 33rem); overflow: hidden; clip-path: polygon(7% 0, 100% 0, 100% 100%, 0 100%); }
     .portrait::after { content: ""; position: absolute; inset: 0; background: var(--red); clip-path: polygon(7% 0, 9% 0, 2% 100%, 0 100%); }
     .portrait img { position: absolute; width: 100%; height: auto; min-height: 141%; object-fit: cover; object-position: left top; transform: translateY(-28.5%); }
-    .story { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 7%; padding-block: clamp(2.4rem, 5.7vw, 4.5rem); }
-    h2 { font-size: clamp(1.7rem, 2.6vw, 2rem); margin-bottom: 1rem; }
-    .story a { color: var(--deep-red); }
+    .story section { display: grid; grid-template-columns: 31% 1fr; column-gap: 7%; padding-block: clamp(3rem, 5.3vw, 4.5rem); }
+    .story section + section { border-top: 1px solid #cbd0d5; }
+    h2 { font-size: clamp(1.9rem, 3.15vw, 2.75rem); letter-spacing: -.02em; text-wrap: balance; }
+    .story p { max-width: 65ch; font-size: clamp(1.15rem, 1.55vw, 1.25rem); line-height: 1.58; text-wrap: pretty; }
+    .story p + p { margin-top: 1em; }
+    .story a { color: var(--deep-red); font-weight: 500; text-decoration-thickness: 1px; }
+    .story a:hover { text-decoration-thickness: .12em; }
+    .shop-links { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; margin-top: 1.5rem; }
+    .shop-links a { font-weight: 600; }
     footer .wrap { font-size: 1rem; padding-block: 1.65rem; }
     @media (max-width: 48rem) {
-      .profile .wrap, .story { grid-template-columns: 1fr; gap: 0; }
+      .profile .wrap, .story section { grid-template-columns: 1fr; }
       .bio { padding-block: 2rem; }
       h1 { font-size: clamp(2.6rem, 11.8vw, 4.6rem); }
       .bio p { padding: 0; margin-top: 1rem; max-width: 45ch; }
       .portrait { min-height: 0; aspect-ratio: 1.26; clip-path: none; border-bottom: .35rem solid var(--red); }
       .portrait::after { display: none; }
-      .story { row-gap: 2rem; }
-      .bio a, .story a { margin-top: 1rem; }
+      .bio a { margin-top: 1rem; }
+      .story section { row-gap: 1.2rem; padding-block: 2.25rem; }
+      .story p { font-size: 1.125rem; }
       footer .wrap { gap: .45rem 1rem; }
     }
     @media (max-width: 25rem) {
@@ -111,7 +118,7 @@
       <div class="wrap">
         <div class="bio">
           <h1>Rob Dawson</h1>
-          <p>Rob owns Thunderhorse Tuning in Utica, New York, where he specializes in V-twin motorcycles. He also built DynoAI, the software he uses to tune each bike on the shop’s dyno.</p>
+          <p>I’m the owner and tuner at Thunderhorse Tuning in Utica, New York. I specialize in V-twin motorcycles and built DynoAI, the software I use here in the shop.</p>
           <a href="https://thunderhorsetuning.com/services/">See tuning services and pricing</a>
         </div>
         <div class="portrait">
@@ -125,14 +132,30 @@
     </div>
     <div class="story wrap">
       <section>
-        <h2>How Rob uses DynoAI</h2>
-        <p>Rob starts with a baseline run on your bike. DynoAI uses the measured air-fuel ratio to model how the engine breathes at different speeds. Rob uses that model to adjust the fuel map, then checks the changes on the dyno.</p>
-        <a href="https://thunderhorsetuning.com/dynoai/">Explore DynoAI and its calculator</a>
+        <h2>From a hovercraft to a rally car</h2>
+        <div>
+          <p>Growing up around two hardworking business owners gave me an early look at what it takes to work for yourself. As a kid, I built radio-controlled models, including a hovercraft I made by hand. I also started taking flying lessons in a single-engine airplane.</p>
+          <p>I built a 1990 Volkswagen Golf GTI for rallying. At the 2016 Ohio Winter RallySprint, the <a href="https://www.tracktuned.com/feed/2016/3/31/rally-season-pt1">shift linkage came loose</a>. After the repair, my co-driver Ryan Dunham and I played it safe. We shifted into second after each start and stayed there for the rest of the run. Our <a href="https://nasarallysport.com/results/2016-Ohio-Winter-RallySprint-overall-detail.htm">last two runs</a> took exactly the same time, 3 minutes and 19 seconds apiece. We won the two-wheel-drive class.</p>
+          <p>Later that year, at 19, I raced that Golf at the <a href="https://nasarallysport.com/results/2016-Empire-State-Performance-Rally-class.htm">NASA National Rally Championship</a>. Steven Harrell and I finished second in two-wheel drive in car No. 913.</p>
+        </div>
       </section>
       <section>
-        <h2>Reading your dyno sheet</h2>
-        <p>Curious how the tune changed your bike’s midrange? Pick an engine speed in that range and compare the torque at the same RPM on the first and final runs. Rob walks you through what changed and why, and you take both sets of results home.</p>
-        <a href="https://www.youtube.com/watch?v=gzmGeBsRgKY">Watch the 2014 Street Glide dyno session</a>
+        <h2>A hydraulic bicycle</h2>
+        <div>
+          <p>I studied mechanical engineering at SUNY Broome and SUNY Polytechnic Institute. At SUNY Poly, I was a team lead on our vehicle project. I helped design the compressed-air system for a bicycle that used hydraulics to transfer power from the pedals to the wheel. One of the jobs for that compressed air was to operate the locking pin on the bike’s stabilizer wheels.</p>
+          <p>Our team won the endurance and efficiency races and earned Grand Champion honors at the <a href="https://sunypoly.edu/news/suny-poly-students-crowned-grand-champions-2025-nfpa-fluid-power-vehicle-challenge.html">2025 NFPA Fluid Power Vehicle Challenge</a> in Rockford, Illinois.</p>
+        </div>
+      </section>
+      <section>
+        <h2>How I use DynoAI</h2>
+        <div>
+          <p>My interest in electronics and engine theory led me to build DynoAI for the V-twins I tune in Utica. I use it to read the air-fuel data from a baseline run, adjust the fuel map and check the changes on the dyno.</p>
+          <p>Say you want to know how the tune changed your bike’s midrange. I’ll show you how to find 3,000 rpm on your dyno sheet and compare the torque at that point on the first and final runs. You take both sets of results home.</p>
+          <div class="shop-links">
+            <a href="https://thunderhorsetuning.com/dynoai/">Explore DynoAI and its calculator</a>
+            <a href="https://www.youtube.com/watch?v=gzmGeBsRgKY">Watch the 2014 Street Glide dyno session</a>
+          </div>
+        </div>
       </section>
     </div>
   </main>
