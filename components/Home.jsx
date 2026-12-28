@@ -192,7 +192,7 @@ function Home({ go }) {
               />
               <div style={{ padding: isMobile ? '20px 18px' : '22px 24px' }}>
                 <Eyebrow>Meet the tuner</Eyebrow>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'var(--fs-h2)', textTransform: 'uppercase', margin: '8px 0 10px', color: 'var(--text-strong)' }}>Rob Dawson</h3>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'var(--fs-h2)', textTransform: 'uppercase', margin: '8px 0 10px', color: 'var(--text-strong)' }}><a href="/rob-dawson/" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '0.15em' }}>Rob Dawson</a></h3>
                 <p style={{ margin: 0, fontFamily: 'var(--font-body)', fontSize: 15, lineHeight: 1.6, color: 'var(--text-muted)' }}>
                   Owner-operator of Thunderhorse Tuning and builder of DynoAI. Every tune is done in-house on your exact setup, with before/after data and a walkthrough of what changed and why.
                 </p>

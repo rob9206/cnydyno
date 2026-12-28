@@ -43,7 +43,7 @@ function DynoAI({ go }) {
             <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: isMobile ? '4rem' : '4.75rem', lineHeight: 0.95, textTransform: 'uppercase', color: 'var(--white)', margin: '10px 0 0' }}>Dyno<span style={{ color: 'var(--red-500)' }}>AI</span></h1>
             <p style={{ fontFamily: 'var(--font-mono)', fontSize: 15, color: 'var(--steel-300)', margin: '14px 0 0' }}>AI-Powered ECU Calibration. Built for the Real World.</p>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: 18, lineHeight: 1.55, color: 'var(--steel-300)', maxWidth: 560, margin: '16px 0 0' }}>
-              Proprietary tuning software developed in-house. It uses <strong style={{ color: 'var(--bone)' }}>physics-based modeling and real-time data analysis</strong> to generate accurate VE tables from minimal dyno pulls — replacing the slow trial-and-error most shops still rely on.
+              DynoAI was built by <a href="/rob-dawson/" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '0.15em' }}>Rob Dawson</a>, owner of Thunderhorse Tuning. It uses <strong style={{ color: 'var(--bone)' }}>physics-based modeling and real-time data analysis</strong> to generate accurate VE tables from minimal dyno pulls — replacing the slow trial-and-error most shops still rely on.
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginTop: 36, maxWidth: 480 }}>
               <StatReadout label="VE accuracy · 1 WOT pull" value="97.5" unit="%" />
