@@ -101,7 +101,7 @@
     iframe { display: block; width: 100%; height: 100%; min-width: 0; min-height: 200px; border: 0; }
     .message { padding: 1.2rem; align-self: center; text-align: center; color: var(--paper); font-size: 1rem; }
     .message button { cursor: pointer; font: inherit; font-weight: 600; background: var(--beam); color: var(--ink); padding: .65rem 1.1rem; margin-top: 1rem; border: 0; }
-    .film, .story a { scroll-margin-top: 1.1rem; }
+    .film, .story a, #new-build a[data-stage] { scroll-margin-top: 1.1rem; }
     figcaption, .board-heading, .byline { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
     figcaption { background: var(--ink); padding: .65rem clamp(.9rem, 1.65vw, 1.65rem); font-size: 1rem; gap: .25rem 1rem; }
     figcaption strong { color: var(--beam); margin-right: .45rem; }
@@ -150,8 +150,38 @@
     .story > * + * { margin-top: 1em; }
     .story h2 { margin-top: 1.25em; }
     .story blockquote { color: var(--pine); font: 500 clamp(1.65rem, 2.45vw, 2.35rem)/1.28 var(--display); padding: .08em 0 .08em .72em; border-left: .18em solid var(--red); }
-    .story a[data-stage]::before { content: "\25b6\fe0e\a0" / ""; font-size: .72em; vertical-align: .08em; }
-    .continue { border-top: 2px solid var(--ink); margin-top: 2.1rem; padding-top: 1.1rem; display: grid; justify-items: start; gap: .7rem; }
+    .story a[data-stage]::before, #new-build a[data-stage]::before { content: "\25b6\fe0e\a0" / ""; font-size: .72em; vertical-align: .08em; }
+    #new-build {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(22rem, 1fr);
+      grid-template-areas: "dash heading" "dash closing";
+      column-gap: clamp(2rem, 4.5vw, 5rem);
+      margin-top: clamp(1.5rem, 4vw, 4rem);
+      padding-block: clamp(2rem, 4vw, 4rem);
+      border-top: 2px solid var(--ink);
+      scroll-margin-top: 1rem;
+    }
+    #new-build-title { grid-area: heading; align-self: end; font-size: clamp(2rem, 3.2vw, 3.1rem); }
+    .closing { grid-area: closing; font-size: clamp(1.15rem, 1.48vw, 1.35rem); line-height: 1.58; }
+    .closing p { margin-top: 1em; }
+    .closer { font: 500 clamp(1.6rem, 2.25vw, 2.25rem)/1.24 var(--display); color: var(--pine); text-wrap: balance; }
+    .dash { grid-area: dash; align-self: center; min-width: 0; color: var(--paper); }
+    .dash svg { display: block; width: 100%; background: var(--ink); }
+    .dash-labels { font-family: var(--display); }
+    .dash figcaption { padding-block: .8rem; gap: .7rem 1rem; }
+    .sketch-name { font: 500 1.12rem/1.3 var(--display); letter-spacing: .035em; }
+    .sketch-name span { margin-inline: .45rem; color: var(--beam); }
+    .lamp-test { display: inline-flex; align-items: center; font-size: 1rem; gap: .8rem; }
+    .lamp-status { order: -1; color: #d6e5db; }
+    .lamp-test button { cursor: pointer; font: inherit; font-weight: 600; color: var(--ink); background: var(--beam); border: none; min-height: 44px; padding: .6rem 1rem; }
+    .lamp-test button:hover { background: #ffe1a7; }
+    .lamp-test button:focus-visible { outline-color: var(--paper); }
+    .lamp-hot { opacity: 0; }
+    .testing .lamp-hot { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .lamp-hot { transition: opacity .2s ease-out; }
+    }
+    .continue { border-top: 2px solid var(--ink); padding-top: 1.1rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7rem 1rem; }
     footer { border-top: 1px solid #99998f; padding: 1rem 0 2.5rem; margin-top: 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .75rem; color: var(--quiet); font-size: 1rem; }
     footer a { color: var(--ink); }
     @media (min-width: 66.01rem) and (max-height: 48rem) {
@@ -169,7 +199,10 @@
       .watch { grid-template-columns: minmax(0, 1fr); }
       .text { max-width: 56ch; }
       .byline { border: none; padding: 0; }
-      .story { font-size: 1.23rem; }
+      .story, .closing { font-size: 1.23rem; }
+      #new-build { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "dash" "closing"; }
+      #new-build-title { font-size: clamp(2rem, 5.25vw, 2.7rem); margin-bottom: 1.4rem; }
+      .closing { max-width: 52ch; margin-inline: auto; }
     }
     @media (max-width: 39rem) {
       .heading { display: block; }
@@ -196,8 +229,12 @@
       tbody th small { display: inline; margin-left: .3rem; }
       .byline { display: block; margin-bottom: 1.1rem; }
       .byline span { display: block; }
-      .story { font-size: 1.15rem; }
+      .story, .closing { font-size: 1.15rem; }
       .story > :first-child { font-size: 1.15em; }
+      #new-build-title { margin-bottom: 1rem; }
+      .dash figcaption { padding: .83rem 1rem 1rem; }
+      .lamp-test { width: 100%; justify-content: space-between; }
+      .lamp-status { order: 0; }
       footer { margin-top: 1.4rem; padding-bottom: 1.7rem; }
     }
     @media (max-width: 22rem) {
@@ -216,13 +253,15 @@
       .event { margin-bottom: .25rem; }
     }
     @media print {
-      .mast, .film, .skip, .return, .hint { display: none; }
+      .mast, .film, .skip, .return, .hint, .lamp-test { display: none; }
       .watch { display: block; }
       .replay, .replay.sticky { position: static; break-inside: avoid; margin-bottom: 1.3rem; }
       .replay, .replay * { color: var(--ink) !important; background: transparent; }
       .times .split[hidden] { display: block !important; }
       .board { padding-inline: 0; }
       .text { max-width: none; }
+      .dash { max-width: 28rem; margin-inline: auto; break-inside: avoid; }
+      .dash figcaption { color: var(--ink); background: transparent; }
     }
   </style>
 </head>
@@ -362,14 +401,287 @@
           <p><a href="https://www.youtube.com/watch?v=lUf0HrD1aSA&amp;t=257s" data-stage="21" data-second="257">Let it play past the line.</a> The pictures trade places. Now the road’s in the little box in the corner, and you can see the two of us. There’s Steven in his blue harness, the book still open on his lap.</p>
           <p>Years later, I went back and added up Sunday. On Radio Tower, the first stage that morning, we’d run 2:21. The Subaru ran 2:22.</p>
           <p>Take the next six stages together, rock, flat, right-hander and all. Steven and I took 31:41. Erik and Claudia took exactly 31:41.</p>
-          <p>We’d earned that second on the first road of the day. On the last road, we had to go out and earn it all over again.</p>
+          <p>We earned that second on the first road of the day. On the last one, we had to earn it all over again.</p>
         </div>
-        <nav class="continue" aria-label="More from Empire State">
-          <a href="../index.html#sunday">Back to the Sunday chapter</a>
-          <a href="../short-cut/index.html">Watch Saturday’s 2:22 on Short Cut</a>
-        </nav>
       </article>
     </div>
+    <section id="new-build" aria-labelledby="new-build-title">
+      <h2 id="new-build-title">The next time you hear the Golf</h2>
+      <figure class="dash">
+        <svg id="dash-sketch" viewBox="0 0 680 568" role="img" aria-labelledby="dial-title dial-description" xmlns="http://www.w3.org/2000/svg">
+          <title id="dial-title">Mk2 Golf dash sketch</title>
+          <desc id="dial-description">A 3¾-inch silver tachometer rests at zero. Red OIL and TEMP lamps and an amber ALT lamp sit above it. A separate shift lamp is mounted to the right.</desc>
+          <defs>
+            <linearGradient id="black-metal" x1=".06" y1=".1" x2=".86" y2="1">
+              <stop stop-color="#4f585a"/>
+              <stop offset=".32" stop-color="#313a3d"/>
+              <stop offset=".56" stop-color="#232a2e"/>
+              <stop offset=".89" stop-color="#11191c"/>
+              <stop offset="1" stop-color="#2a2f31"/>
+            </linearGradient>
+            <linearGradient id="silver-metal" x1=".13" y1=".07" x2=".86" y2=".92">
+              <stop stop-color="#bfc1b6"/>
+              <stop offset=".13" stop-color="#f5f4ea"/>
+              <stop offset=".31" stop-color="#687174"/>
+              <stop offset=".51" stop-color="#c1c5bc"/>
+              <stop offset=".74" stop-color="#454c50"/>
+              <stop offset=".92" stop-color="#828988"/>
+              <stop offset="1" stop-color="#d5d4c7"/>
+            </linearGradient>
+            <linearGradient id="edge" x2=".3" y2="1">
+              <stop stop-color="#aeb3aa"/>
+              <stop offset=".09" stop-color="#515b5b"/>
+              <stop offset=".49" stop-color="#12171b"/>
+              <stop offset=".85" stop-color="#070b0c"/>
+              <stop offset="1" stop-color="#51595a"/>
+            </linearGradient>
+            <radialGradient id="metal-dial" cx=".51" cy=".49" r=".55" fx=".25" fy=".18">
+              <stop stop-color="#fffef4"/>
+              <stop offset=".44" stop-color="#d5dbd8"/>
+              <stop offset=".75" stop-color="#c1c9ca"/>
+              <stop offset=".91" stop-color="#e4e4da"/>
+              <stop offset="1" stop-color="#8a9291"/>
+            </radialGradient>
+            <radialGradient id="inner-rim">
+              <stop offset=".72" stop-color="#20272d" stop-opacity="0"/>
+              <stop offset=".91" stop-color="#252930" stop-opacity=".06"/>
+              <stop offset=".975" stop-color="#111718" stop-opacity=".29"/>
+              <stop offset="1" stop-color="#05090b" stop-opacity=".62"/>
+            </radialGradient>
+            <linearGradient id="glass" x1=".1" y1=".1" x2=".7" y2=".9">
+              <stop stop-color="#fff" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#fffcf5" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="red-jewel" cx=".55" cy=".81" r=".85" fx=".54" fy=".94">
+              <stop stop-color="#fe5943"/>
+              <stop offset=".38" stop-color="#a8201e"/>
+              <stop offset=".77" stop-color="#641018"/>
+              <stop offset="1" stop-color="#37080e"/>
+            </radialGradient>
+            <radialGradient id="amber-jewel" cx=".55" cy=".81" r=".85" fx=".54" fy=".94">
+              <stop stop-color="#ffcc61"/>
+              <stop offset=".41" stop-color="#cc7418"/>
+              <stop offset=".77" stop-color="#7c3b0b"/>
+              <stop offset="1" stop-color="#45240e"/>
+            </radialGradient>
+            <radialGradient id="shift-lens" cx=".4" cy=".36" r=".73">
+              <stop stop-color="#f1ebd0"/>
+              <stop offset=".21" stop-color="#9c9784"/>
+              <stop offset=".49" stop-color="#494737"/>
+              <stop offset=".7" stop-color="#8c8263"/>
+              <stop offset="1" stop-color="#312e21"/>
+            </radialGradient>
+            <radialGradient id="red-on">
+              <stop stop-color="#fff9cb"/>
+              <stop offset=".26" stop-color="#fff9cb"/>
+              <stop offset=".39" stop-color="#ff1d0b"/>
+              <stop offset=".42" stop-color="#ff1d0b" stop-opacity=".67"/>
+              <stop offset=".79" stop-color="#ff1d0b" stop-opacity=".19"/>
+              <stop offset="1" stop-color="#ff1d0b" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="amber-on">
+              <stop stop-color="#fff9cb"/>
+              <stop offset=".26" stop-color="#fff9cb"/>
+              <stop offset=".39" stop-color="#ff9b00"/>
+              <stop offset=".42" stop-color="#ff9b00" stop-opacity=".67"/>
+              <stop offset=".79" stop-color="#ff9b00" stop-opacity=".19"/>
+              <stop offset="1" stop-color="#ff9b00" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="white-on">
+              <stop stop-color="#fff9cb"/>
+              <stop offset=".26" stop-color="#fff9cb"/>
+              <stop offset=".39" stop-color="#fff3ac"/>
+              <stop offset=".42" stop-color="#fff3ac" stop-opacity=".67"/>
+              <stop offset=".79" stop-color="#fff3ac" stop-opacity=".19"/>
+              <stop offset="1" stop-color="#fff3ac" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="grain" width="88" height="88" patternUnits="userSpaceOnUse">
+              <path d="M0 6H24M38 6H78M12 16H50M68 17H88M10 30H70M28 36H54M5 39H25M36 47H74M62 55H88M0 56H35M13 68H75M2 73H58M64 77H83M28 84H57" stroke="#ffd" stroke-width=".6" opacity=".32"/>
+              <path d="M0 8H58M50 19H87M23 21H71M12 28H40M47 41H80M10 45H35M48 52H58M28 58H76M17 62H47M68 66H88M1 69H14M40 74H64M19 81H82" stroke="#080a0a" stroke-width=".8" opacity=".35"/>
+            </pattern>
+            <pattern id="side-slots" width="126" height="34" patternUnits="userSpaceOnUse">
+              <rect x="0" y="3" width="123" height="25" rx="4" fill="#030608" stroke="#3a3e41" stroke-width="2"/>
+              <path d="M1 6H122" stroke="#000" stroke-width="4"/>
+              <path d="M1 27H122" stroke="#77786f" opacity=".34"/>
+            </pattern>
+            <pattern id="refraction" width="5" height="5" patternUnits="userSpaceOnUse">
+              <path d="M0 0L2.5 2.5L5 0M0 5L2.5 2.5L5 5" stroke-width="1" fill="none" stroke="#fff" opacity=".28"/>
+            </pattern>
+            <g id="bolt">
+              <circle cy="1" r="11" fill="#020608" stroke="#565d5c"/>
+              <circle r="8.5" fill="url(#edge)"/>
+              <circle r="7" fill="url(#black-metal)" stroke="#555e5c"/>
+              <path d="M-2-4H2L4.5 0L2 4H-2L-4.5 0Z" fill="#030607" stroke="#70716b" stroke-width=".6"/>
+            </g>
+            <g id="screw">
+              <circle cy="1" r="6.7" fill="#384044"/>
+              <circle r="6.2" fill="url(#silver-metal)" stroke="#68716e"/>
+              <path d="M-4 0H4M0-4V4" stroke="#111519" stroke-width="2"/>
+            </g>
+            <g id="warning">
+              <circle cy="3" r="34" fill="#090d0e" stroke="#576061" stroke-width="1.4"/>
+              <circle r="32" fill="url(#edge)" stroke="#101416" stroke-width="2"/>
+              <circle r="28" fill="none" stroke="#161a1c" stroke-dasharray="1.4 2" stroke-width="5"/>
+              <circle r="24.5" fill="#151818" stroke="url(#silver-metal)" stroke-width="2.7"/>
+            </g>
+            <g id="jewel">
+              <circle r="21.75" fill="url(#refraction)"/>
+              <circle r="20" fill="none" stroke="#fbebe0" stroke-opacity=".35"/>
+              <circle r="15.25" fill="none" stroke="#0d1011" stroke-opacity=".45" stroke-width="2"/>
+              <path d="M-18-7Q-9-22 9-16Q-2-9-16-2Z" fill="url(#glass)" opacity=".91"/>
+              <path d="M11 14L15 8" stroke="#ffdfb9" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g id="tach-marks" stroke="#202327" fill="none">
+              <path d="M0-167V-142" stroke-width="5"/>
+              <path d="M0-167V-156" stroke-width="2" transform="rotate(2.7)"/>
+              <path d="M0-167V-156" stroke-width="2" transform="rotate(5.4)"/>
+              <path d="M0-167V-156" stroke-width="2" transform="rotate(8.1)"/>
+              <path d="M0-167V-156" stroke-width="2" transform="rotate(10.8)"/>
+              <path d="M0-167V-150" stroke-width="3" transform="rotate(13.5)"/>
+              <path d="M0-167V-156" stroke-width="2" transform="rotate(16.2)"/>
+              <path d="M0-167V-156" stroke-width="2" transform="rotate(18.9)"/>
+              <path d="M0-167V-156" stroke-width="2" transform="rotate(21.6)"/>
+              <path d="M0-167V-156" stroke-width="2" transform="rotate(24.3)"/>
+            </g>
+          </defs>
+          <rect width="680" height="568" fill="#101719"/>
+          <path d="M0 0H680V174L627 130H48L0 179Z" fill="url(#black-metal)"/>
+          <path d="M0 102H680M0 116H680" stroke="#000" stroke-width="11"/>
+          <path d="M0 109H680" stroke="#566061" stroke-width="2"/>
+          <path d="M0 122H680V568H0Z" fill="url(#side-slots)"/>
+          <path d="M30 568V239Q30 200 50 170L127 14Q138-7 161-7H475Q502-7 515 17L603 176Q622 199 622 252V568Z" fill="#070c10" stroke="#4c5555" stroke-width="3"/>
+          <path d="M43 568V235Q43 202 60 173L135 20Q147-2 166-2H470Q492-2 505 22L592 179Q609 209 609 241V568" fill="url(#black-metal)" stroke="url(#silver-metal)" stroke-width="2.6"/>
+          <path d="M55 568V235Q55 205 72 177L146 23Q156 8 174 8H464Q486 8 495 26L582 185Q596 212 596 240V568" fill="none" stroke="#020a0b" stroke-width="3.5"/>
+          <path d="M57 568V235Q57 205 74 177L148 23Q157 8 174 9H464Q486 8 495 26L582 185Q596 212 596 240V568" fill="none" stroke="#a9b3ac" opacity=".26"/>
+          <path d="M43 568V235Q43 202 60 173L135 20Q147-2 166-2H470Q492-2 505 22L592 179Q609 209 609 241V568" fill="url(#grain)" opacity=".31"/>
+          <use href="#bolt" transform="translate(145 65) rotate(24)"/>
+          <use href="#bolt" transform="translate(485 65) rotate(11)"/>
+          <use href="#bolt" transform="translate(83 239) rotate(15)"/>
+          <use href="#bolt" transform="translate(83 521) rotate(-30)"/>
+          <use href="#bolt" transform="translate(568 521) rotate(47)"/>
+          <g transform="translate(203 61)">
+            <use href="#warning"/>
+            <circle r="22" fill="url(#red-jewel)"/>
+            <use href="#jewel"/>
+            <circle class="lamp-hot" r="57" fill="url(#red-on)"/>
+          </g>
+          <g transform="translate(315 61)">
+            <use href="#warning"/>
+            <circle r="22" fill="url(#red-jewel)"/>
+            <use href="#jewel"/>
+            <circle class="lamp-hot" r="57" fill="url(#red-on)"/>
+          </g>
+          <g transform="translate(427 61)">
+            <use href="#warning"/>
+            <circle r="22" fill="url(#amber-jewel)"/>
+            <use href="#jewel"/>
+            <circle class="lamp-hot" r="57" fill="url(#amber-on)"/>
+          </g>
+          <g class="dash-labels" fill="#f8f4e9" font-size="27" font-weight="600" letter-spacing="1.6" text-anchor="middle">
+            <text x="203" y="124">OIL</text>
+            <text x="315" y="124">TEMP</text>
+            <text x="427" y="124">ALT</text>
+          </g>
+          <path d="M451 207L514 158L555 163L565 202L483 261Z" fill="url(#edge)" stroke="#080d10" stroke-width="4"/>
+          <path d="M452 218L523 167M465 227L524 182" fill="none" stroke="#aab0aa" stroke-width="2" opacity=".55"/>
+          <use href="#bolt" transform="translate(486 206)"/>
+          <g transform="translate(315 344)">
+            <circle cx="5" cy="9" r="212" fill="#040809" opacity=".65"/>
+            <circle r="209" fill="#090d10" stroke="#101518" stroke-width="2"/>
+            <circle r="205.5" fill="url(#edge)" stroke="url(#silver-metal)" stroke-width="2"/>
+            <circle r="200.5" fill="url(#black-metal)" stroke="#151b1d" stroke-width="4.5"/>
+            <circle r="198" fill="none" stroke="#84918f" stroke-width="2" stroke-dasharray="1 4" opacity=".52"/>
+            <circle r="192" fill="url(#silver-metal)" stroke="#03090b" stroke-width="2"/>
+            <circle r="189" fill="#0e151a"/>
+            <circle r="185" fill="#11181c" stroke="#535d60" stroke-width="4"/>
+            <circle r="180" fill="url(#metal-dial)"/>
+            <circle r="180" fill="url(#grain)" opacity=".23"/>
+            <circle r="180" fill="url(#inner-rim)"/>
+            <circle r="171" fill="none" stroke="#31353a" stroke-width="1.5"/>
+            <circle r="143" fill="none" stroke="#737c7d" stroke-width=".8"/>
+            <use href="#tach-marks" transform="rotate(-135)"/>
+            <use href="#tach-marks" transform="rotate(-108)"/>
+            <use href="#tach-marks" transform="rotate(-81)"/>
+            <use href="#tach-marks" transform="rotate(-54)"/>
+            <use href="#tach-marks" transform="rotate(-27)"/>
+            <use href="#tach-marks" transform="rotate(0)"/>
+            <use href="#tach-marks" transform="rotate(27)"/>
+            <use href="#tach-marks" transform="rotate(54)"/>
+            <use href="#tach-marks" transform="rotate(81)"/>
+            <use href="#tach-marks" transform="rotate(108)"/>
+            <path d="M0-167V-142" transform="rotate(135)" stroke="#202327" stroke-width="5"/>
+            <g class="dash-labels" text-anchor="middle" fill="#151b21" font-size="39" font-weight="600">
+              <text x="-84" y="98">0</text>
+              <text x="-113" y="51">1</text>
+              <text x="-118" y="-5">2</text>
+              <text x="-96" y="-56">3</text>
+              <text x="-54" y="-92">4</text>
+              <text x="0" y="-105">5</text>
+              <text x="54" y="-92">6</text>
+              <text x="96" y="-56">7</text>
+              <text x="118" y="-5">8</text>
+              <text x="113" y="51">9</text>
+              <text x="81" y="95">10</text>
+            </g>
+            <g fill="#242b30" font-weight="700" text-anchor="middle">
+              <text x="0" y="69" font-size="26" letter-spacing="2">RPM</text>
+              <text x="0" y="94" font-size="20" letter-spacing="1">×1000</text>
+            </g>
+            <use href="#screw" transform="translate(-52 0) rotate(25)"/>
+            <use href="#screw" transform="translate(52 0) rotate(-8)"/>
+            <path d="M-37 121H37" fill="none" stroke="#6b7574" stroke-width="1.6"/>
+            <path d="M-32 124H32" fill="none" stroke="#f5f7ed" stroke-width="2"/>
+            <circle cy="4" r="26" fill="#05060a" opacity=".28"/>
+            <path d="M-113 122L-5 2L27-27L39-14L2 16Z" fill="#491c10" opacity=".32"/>
+            <g transform="rotate(-135)">
+              <path d="M-8 4L-5 48Q0 53 5 48L8 4Z" fill="#212326" stroke="#05090b" stroke-width="2"/>
+              <path d="M-4.8-6L-1.7-163L0-168L1.7-163L4.8-6L2 18H-2Z" fill="#f03420" stroke="#98170c" stroke-width="1.6"/>
+              <path d="M1.3-160L3.4-23" stroke="#ff8e54" stroke-width="1.4"/>
+            </g>
+            <circle r="24" fill="#0b1317" stroke="#070c10" stroke-width="2"/>
+            <circle r="20.5" fill="url(#edge)" stroke="#647072" stroke-width="2.5"/>
+            <circle r="15" fill="#111719" stroke="#070b0c" stroke-width="2"/>
+            <circle r="10" fill="url(#black-metal)"/>
+            <path d="M-173-20A174 174 0 0 1 117-128L90-86Q-11-45-152 68Z" fill="url(#glass)" opacity=".23"/>
+            <path d="M-149-99Q-59-222 85-158" fill="none" stroke="#f8faff" stroke-width="2.5" opacity=".58"/>
+          </g>
+          <g transform="translate(552 183)">
+            <circle cx="4" cy="6" r="55" fill="#0a0d13" opacity=".78"/>
+            <circle r="54" fill="url(#edge)" stroke="#090e11" stroke-width="3.5"/>
+            <circle r="49" fill="#1c2325" stroke="#060b0e" stroke-width="2.5"/>
+            <circle r="46" fill="none" stroke="#495354" stroke-width="7" stroke-dasharray="1.6 3"/>
+            <circle r="41" fill="#0a0e11" stroke="url(#silver-metal)" stroke-width="2.7"/>
+            <circle r="35" fill="url(#shift-lens)" stroke="#010305" stroke-width="3.5"/>
+            <circle r="32" fill="url(#refraction)"/>
+            <circle r="29" fill="none" stroke="#d5ceaa" stroke-width="1.5"/>
+            <circle r="23" fill="none" stroke="#171716" stroke-width="1.7"/>
+            <circle r="14" fill="#544f43" stroke="#d5ceaa" stroke-width="1.5"/>
+            <circle r="8" fill="url(#shift-lens)"/>
+            <path d="M-29-10Q-19-32 9-27Q0-17-25 0Z" fill="url(#glass)" opacity=".8"/>
+            <circle class="lamp-hot" r="85" fill="url(#white-on)"/>
+            <text class="dash-labels" x="0" y="86" fill="#f8f4e9" font-size="24" font-weight="600" letter-spacing="1.4" text-anchor="middle">SHIFT</text>
+          </g>
+        </svg>
+        <figcaption>
+          <span class="sketch-name">Mk2 Golf <span aria-hidden="true">/</span> Dash sketch</span>
+          <span class="lamp-test" hidden>
+            <button type="button" aria-controls="dash-sketch">Test the lights</button>
+            <span class="lamp-status" role="status">Lights off</span>
+          </span>
+        </figcaption>
+      </figure>
+      <div class="closing">
+        <p>Take another look at <a href="https://www.youtube.com/watch?v=lUf0HrD1aSA&amp;t=16s" data-stage="21" data-second="16">the little picture at the start</a>. Just above Steven’s notes you can make out four gauges on his side of the dash.</p>
+        <p>Ten years later, I’m on the phone with Andre about the new Mk2 Golf build. I could talk all night about that motor. Two-liter ABA bottom end, 9A sixteen-valve head, 288 cams. And here we are figuring out where to put three little lights.</p>
+        <p>Oil pressure, coolant temperature, charging. I want those lights right above the silver tach, where you can catch one coming on without taking your eyes off that first left. I know what a second’s worth on that road.</p>
+        <p>Here’s how I’d like the next video on this page to start. A few seconds of empty road. Somewhere back in the trees you hear the sixteen-valve wind out. A little break for a gear change. The revs climb again.</p>
+        <p class="closer">This time I want to be holding the camera when Andre comes around the bend.</p>
+      </div>
+    </section>
+    <nav class="continue" aria-label="More from Empire State">
+      <a href="../index.html#sunday">Back to the Sunday chapter</a>
+      <a href="../short-cut/index.html">Watch Saturday’s 2:22 on Short Cut</a>
+    </nav>
   </main>
   <footer>
     <span>Times from <a href="https://nasarallysport.com/results/2016-Empire-State-Performance-Rally-class-detail.htm">NASA Rally Sport’s official results</a></span>
@@ -476,6 +788,23 @@
     });
     document.querySelector(".hint").textContent = "Golf’s lead. Select a stage to watch.";
     selectStage("21", undefined, true);
+
+    const dash = document.getElementById("dash-sketch");
+    const controls = document.querySelector(".lamp-test");
+    const test = controls.querySelector("button");
+    const statusText = controls.querySelector(".lamp-status");
+    controls.hidden = false;
+    test.addEventListener("click", () => {
+      if (dash.classList.contains("testing")) return;
+      dash.classList.add("testing");
+      test.setAttribute("aria-disabled", "true");
+      statusText.textContent = "Lights on";
+      setTimeout(() => {
+        dash.classList.remove("testing");
+        test.removeAttribute("aria-disabled");
+        statusText.textContent = "Lights off";
+      }, 3000);
+    });
   </script>
 </body>
 </html>
