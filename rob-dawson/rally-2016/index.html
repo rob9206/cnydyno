@@ -413,6 +413,79 @@
     #timing tr {break-inside:avoid}
   }
 
+    .prose a[href^="https://www.youtube.com/watch?"]::before, .event-text a[href*="watch?"]::before {
+      content: "";
+      display: inline-block;
+      width: .58em;
+      height: .65em;
+      margin-right: .26em;
+      background: currentColor;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+    .cover-scene:has(#replay) > :is(.art, figcaption) { display: none; }
+    .passes:has(#replay), .event-text:has(#replay) { position: static; }
+    #timing tr.replay-row td, .replay-row td { padding: 0; }
+    #replay {
+      container-type: inline-size;
+      width: min(100%, 53rem);
+      max-width: max(356px, calc((100svh - var(--top) - 10rem) * 16 / 9));
+      margin: 1rem auto;
+      background: var(--ink);
+      color: var(--paper);
+      font: 500 1rem/1.25 "Barlow", Arial, sans-serif;
+      text-align: left;
+      text-wrap: wrap;
+    }
+    .cover-scene #replay { margin-block: 0; }
+    .replay-row #replay { margin-block: .5rem; }
+    #finish #replay { margin-block: 1.15rem 0; }
+    #replay .replay-head, #replay .replay-controls, #replay button, #replay .replay-picker {
+      display: flex; align-items: center; gap: .35rem;
+    }
+    #replay .replay-head { padding-left: .8rem; font-weight: 600; }
+    #replay .replay-rally { margin-right: auto; }
+    #replay .replay-out {
+      color: white; min-height: 44px; display: flex; align-items: center;
+      font-size: .95rem; gap: .23rem; margin: 0;
+    }
+    #replay .replay-out::before { content: none; }
+    #replay button {
+      min-width: 44px; min-height: 44px; justify-content: center; padding: 0;
+      color: white; background: none; font: 600 1rem/1 "Barlow", Arial, sans-serif;
+    }
+    #replay svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.3px; flex: none; }
+    #replay .replay-close svg { width: 21px; height: 21px; }
+    #replay .replay-screen { width: 100%; aspect-ratio: 16/9; min-height: 200px; background: black; display: grid; }
+    #replay iframe { display: block; width: 100%; height: 100%; min-width: 0; min-height: 200px; border: 0; }
+    #replay .replay-controls { display: grid; grid-template-columns: 18% 1fr 18%; gap: 0; }
+    #replay .replay-controls button { height: 100%; }
+    #replay .replay-picker {
+      position: relative; justify-content: center; padding: .55rem .25rem; min-height: 50px;
+      text-align: center; font: 500 1.3rem/1.18 var(--display); color: var(--beam);
+      border-inline: 1px solid #ffffff30;
+    }
+    #replay .replay-picker svg { width: 15px; height: 15px; }
+    #replay select {
+      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+      font: 1rem "Barlow", Arial, sans-serif; color: var(--ink); background: white;
+    }
+    #replay .replay-gap { padding: .55rem; background: var(--pine); font-size: .94rem; text-align: center; }
+    #replay .replay-failed { align-self: center; padding: 1rem; text-align: center; line-height: 1.4; }
+    #replay .replay-failed button { margin: .6rem auto 0; padding-inline: 1rem; color: var(--ink); background: var(--beam); }
+    #replay button:disabled { opacity: .32; cursor: default; }
+    #replay .replay-picker:hover, #replay button:enabled:hover { color: var(--ink); background: var(--paper); }
+    #replay :focus-visible, #replay .replay-picker:has(:focus-visible) { outline: 3px solid #59c7ff; outline-offset: -3px; }
+    @container (max-width: 26rem) {
+      #replay .replay-controls { grid-template-columns: 44px 1fr 44px; }
+      #replay .replay-controls button span { display: none; }
+      #replay .replay-picker { font-size: 1.1rem; }
+      #replay .replay-head { padding-left: .55rem; font-size: .96rem; }
+    }
+    @media print {
+      #replay, .replay-row { display: none; }
+      .cover-scene:has(#replay) > :is(.art, figcaption) { display: block; }
+    }
+
   </style>
 </head>
 <body>
@@ -847,7 +920,7 @@
     <section class="library" id="onboards" tabindex="-1" aria-labelledby="library-title">
       <div class="library-head">
         <h2 id="library-title">The onboard archive</h2>
-        <p>Steven’s 28 in-car videos cover two rallies. The time column shows our official stage time. The play links give each video’s length on YouTube.</p>
+        <p>Steven’s 28 in-car videos cover two rallies. The time column shows our official stage time. Select a video length to watch that run.</p>
       </div>
       <div id="clip-tools" hidden>
         <div class="filter">
@@ -866,8 +939,9 @@
         <div class="event-text">
           <h3 id="br-film-title">Black River Stages</h3>
           <p>Harrisville, New York</p>
-          <a href="https://www.youtube.com/playlist?list=PLY29ShfDtZWar6HeN2_BIJ4bJ7RJ25xdn">Watch all 7 Black River onboards</a>
-          <a href="https://www.youtube.com/watch?v=rDx58U99I8M">NASA Rally Sport highlight (0:39)</a>
+          <a href="https://www.youtube.com/watch?v=1Z4Q4hn0fI0" aria-label="Play from SS1 at Black River">Play from SS1</a>
+          <a class="highlight" href="https://www.youtube.com/watch?v=rDx58U99I8M">NASA Rally Sport highlight (0:39)</a>
+          <a href="https://www.youtube.com/playlist?list=PLY29ShfDtZWar6HeN2_BIJ4bJ7RJ25xdn">7-video playlist on YouTube <span aria-hidden="true">↗</span></a>
           <a href="https://nasarallysport.com/results/2016-Black-River-Stages-class-detail.htm">Black River results</a>
         </div>
         <div>
@@ -891,8 +965,9 @@
         <div class="event-text">
           <h3 id="es-film-title">Empire State Performance Rally</h3>
           <p>Narrowsburg, New York</p>
-          <a href="https://www.youtube.com/playlist?list=PLY29ShfDtZWaCHI8rJKukYLqFhjfLXHdn">Watch all 21 Empire State onboards</a>
-          <a href="https://www.youtube.com/watch?v=AQpYuUAIm6E">NASA Rally Sport highlight (0:53)</a>
+          <a href="https://www.youtube.com/watch?v=sRJFmHEdyT8" aria-label="Play from SS1 at Empire State">Play from SS1</a>
+          <a class="highlight" href="https://www.youtube.com/watch?v=AQpYuUAIm6E">NASA Rally Sport highlight (0:53)</a>
+          <a href="https://www.youtube.com/playlist?list=PLY29ShfDtZWaCHI8rJKukYLqFhjfLXHdn">21-video playlist on YouTube <span aria-hidden="true">↗</span></a>
           <a href="https://nasarallysport.com/results/2016-Empire-State-Performance-Rally-class-detail.htm">Empire State results</a>
         </div>
         <div>
@@ -937,6 +1012,40 @@
     <a href="../index.html">More about Rob Dawson</a>
     <a href="#story">Back to the story</a>
   </footer>
+  <template id="player-template">
+    <section id="replay" aria-label="Rally video">
+      <div class="replay-head">
+        <span class="replay-rally"></span>
+        <a class="replay-out">YouTube <span aria-hidden="true">↗</span></a>
+        <button class="replay-close" type="button" aria-label="Close video" title="Close video (Esc)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4"/></svg>
+        </button>
+      </div>
+      <div class="replay-screen">
+        <div class="replay-failed" hidden>
+          <span role="alert">Open <strong>Start-rally-preview.pyw</strong> in the outputs folder, then replay this video.</span>
+          <button type="button">Retry video</button>
+        </div>
+      </div>
+      <div class="replay-controls">
+        <button type="button" class="replay-prev" aria-label="Previous video">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7"/></svg>
+          <span></span>
+        </button>
+        <label class="replay-picker">
+          <span aria-hidden="true"></span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7l7 7 7-7"/></svg>
+          <select aria-label="Choose a rally video"></select>
+        </label>
+        <button type="button" class="replay-next" aria-label="Next video">
+          <span></span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="replay-gap" hidden>There’s no onboard for Black River SS4.</div>
+      <span class="sr" role="status" aria-atomic="true"></span>
+    </section>
+  </template>
   <script>
     (() => {
       const byId = id => document.getElementById(id);
@@ -977,7 +1086,7 @@
       const video = byId("pass-video");
       function choosePass() {
         const index = Number(passSwitch.querySelector(":checked").value);
-        const row = passes.querySelector("tbody").rows[index];
+        const row = passes.querySelectorAll("tbody tr:not(.replay-row)")[index];
         const [stage, golf, rav, gap] = Array.from(row.cells, c => c.textContent);
         byId("pass-golf").textContent = golf;
         byId("pass-rav").textContent = rav;
@@ -1034,7 +1143,7 @@
         for (const group of groups) {
           let shown = 0;
           const day = selected === "all" || group.dataset.meeting === selected;
-          for (const row of group.querySelectorAll("tbody tr")) {
+          for (const row of group.querySelectorAll("tbody tr:not(.replay-row)")) {
             const number = row.cells[0].textContent;
             const match = exactStage ? number === "SS" + exactStage[1] :
               normalize(row.cells[1].textContent).includes(q) || normalize(number).includes(q);
@@ -1064,6 +1173,191 @@
       });
       tools.hidden = false;
       filter();
+    })();
+
+    (() => {
+      const player = document.getElementById("player-template").content.firstElementChild;
+      const find = selector => player.querySelector(selector);
+      const picker = find("select");
+      const before = find(".replay-prev");
+      const after = find(".replay-next");
+      const close = find(".replay-close");
+      const screen = find(".replay-screen");
+      const failure = find(".replay-failed");
+      const outbound = find(".replay-out");
+      const local = location.protocol === "file:" ? "http://127.0.0.1:50913" : "";
+      const clips = [];
+      let trigger, homeScroll, current, iframe, timer;
+
+      // The archive is the playlist, independent of which rows the reader has filtered.
+      for (const event of document.querySelectorAll(".clip-event")) {
+        const rally = event.querySelector("[data-meeting=br]") ? "Black River" : "Empire State";
+        const group = document.createElement("optgroup");
+        group.label = rally;
+        picker.append(group);
+        function add(link, stage, road) {
+          const label = stage ? stage + " · " + road : "NASA highlight";
+          const option = new Option(label, String(clips.length));
+          if (link) {
+            const id = new URL(link.href).searchParams.get("v");
+            clips.push({ rally, stage, label, id, href: link.href });
+          } else {
+            option.disabled = true;
+            option.value = "";
+            option.textContent += " (no video)";
+          }
+          group.append(option);
+        }
+        for (const row of event.querySelectorAll(".videos tbody tr")) {
+          add(row.querySelector(".play"), row.cells[0].textContent, row.cells[1].firstChild.textContent);
+        }
+        add(event.querySelector(".event-text .highlight"));
+      }
+
+      const anchors = document.querySelectorAll('main a[href^="https://www.youtube.com/watch?"]');
+      for (const link of anchors) {
+        const clip = clips.find(item => item.href === link.href);
+        if (!clip) continue;
+        if (link.closest(".prose")) {
+          const description = "Watch " + clip.rally + " " + clip.label;
+          link.title = description;
+          link.setAttribute("aria-label", link.textContent + ". " + description);
+        } else if (link.matches(".play")) {
+          link.setAttribute("aria-label", link.getAttribute("aria-label").replace(", on YouTube", ""));
+        }
+        link.addEventListener("click", event => {
+          if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+          const index = clips.findIndex(item => item.href === link.href);
+          if (index < 0) return;
+          event.preventDefault();
+          open(link, index);
+        });
+      }
+
+      function detach() {
+        clearTimeout(timer);
+        iframe?.remove();
+        iframe = null;
+      }
+
+      function unavailable(frame) {
+        if (frame !== iframe) return;
+        detach();
+        failure.hidden = false;
+      }
+
+      if (local) {
+        window.addEventListener("message", event => {
+          if (iframe && event.origin === local && event.source === iframe.contentWindow &&
+              event.data === "rally-player-ready") clearTimeout(timer);
+        });
+      }
+
+      function neighbor(button, index, direction) {
+        const other = clips[index];
+        button.disabled = !other;
+        button.querySelector("span").textContent = other ? other.stage || "NASA" : "";
+        button.title = direction + " video" + (other ? ", " + other.rally + " " + other.label : "");
+        button.setAttribute("aria-label", button.title);
+      }
+
+      function play(index) {
+        const clip = clips[index];
+        if (!clip) return;
+        const active = document.activeElement;
+        detach();
+        current = index;
+        const title = clip.rally + " " + clip.label;
+        find(".replay-rally").textContent = clip.rally;
+        find(".replay-picker span").textContent = clip.label;
+        find(".replay-gap").hidden = clip.rally !== "Black River" || !["SS3", "SS5"].includes(clip.stage);
+        find("[role=status]").textContent = title;
+        picker.value = String(index);
+        outbound.href = clip.href;
+        outbound.setAttribute("aria-label", "Open " + title + " on YouTube");
+        neighbor(before, index - 1, "Previous");
+        neighbor(after, index + 1, "Next");
+        failure.hidden = true;
+        const frame = document.createElement("iframe");
+        frame.title = title;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.allow = "autoplay; fullscreen; picture-in-picture";
+        frame.allowFullscreen = true;
+        frame.src = local ? local + "/player/" + clip.id :
+          "https://www.youtube-nocookie.com/embed/" + clip.id + "?playsinline=1&autoplay=1&rel=0";
+        if (local) {
+          timer = setTimeout(() => unavailable(frame), 2200);
+          frame.addEventListener("error", () => unavailable(frame), { once: true });
+        }
+        iframe = frame;
+        screen.append(frame);
+        if (active.disabled || failure.contains(active)) picker.focus({ preventScroll: true });
+      }
+
+      function dismiss(restore) {
+        if (!trigger) return;
+        const link = trigger;
+        trigger = null;
+        detach();
+        const row = player.closest(".replay-row");
+        player.remove();
+        row?.remove();
+        if (restore && link.getClientRects().length) {
+          link.focus({ preventScroll: true });
+          window.scrollTo(0, homeScroll);
+        }
+      }
+
+      function open(link, index) {
+        const y = link.getBoundingClientRect().top;
+        dismiss(false);
+        trigger = link;
+        homeScroll = window.scrollY + link.getBoundingClientRect().top - y;
+        const row = link.closest("tr");
+        if (row) {
+          const holder = document.createElement("tr");
+          holder.className = "replay-row";
+          const cell = holder.insertCell();
+          cell.colSpan = row.cells.length;
+          row.after(holder);
+          cell.append(player);
+        } else if (link.closest(".cover-scene")) {
+          link.closest(".cover-scene").append(player);
+        } else {
+          (link.closest(".prose p, .pass-links, .rt-main, .finish-links") || link).after(player);
+        }
+        play(index);
+        close.focus({ preventScroll: true });
+        const rect = player.getBoundingClientRect();
+        const top = Math.max(0, document.querySelector(".mast").getBoundingClientRect().bottom);
+        if (rect.top < top + 6 || rect.bottom > innerHeight - 6) player.scrollIntoView({ block: "center" });
+      }
+
+      close.addEventListener("click", () => dismiss(true));
+      before.addEventListener("click", () => play(current - 1));
+      after.addEventListener("click", () => play(current + 1));
+      picker.addEventListener("change", () => play(Number(picker.value)));
+      find(".replay-failed button").addEventListener("click", () => play(current));
+      document.addEventListener("keydown", event => {
+        if (!trigger || event.defaultPrevented || event.target.matches("input")) return;
+        if (event.key === "Escape") dismiss(true);
+        else if (player.contains(event.target) && event.target !== picker && !event.altKey && !event.metaKey) {
+          if (event.key === "ArrowLeft") play(current - 1);
+          if (event.key === "ArrowRight") play(current + 1);
+        }
+      });
+      document.addEventListener("toggle", event => {
+        if (trigger && !event.target.open && event.target.contains(trigger)) dismiss(false);
+      }, true);
+      document.getElementById("clip-tools").addEventListener("input", () => {
+        if (trigger?.closest(".clip-event")) dismiss(false);
+      });
+      document.getElementById("reset").addEventListener("click", () => {
+        if (trigger?.closest(".clip-event")) dismiss(false);
+      });
+      document.addEventListener("click", event => {
+        if (trigger && event.target.closest('a[href^="#"]') && !event.ctrlKey && !event.metaKey) dismiss(false);
+      });
     })();
 
   </script>
