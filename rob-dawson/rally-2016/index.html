@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rob Dawson &amp; Steven Harrell | 2016 Rally Videos and Results</title>
+  <meta name="description" content="Watch Rob Dawson and Steven Harrell in the No. 913 Golf GTI at Black River Stages and Empire State. Explore the stage times behind a one-second finish.">
+  <meta name="theme-color" content="#0f0f14">
+  <link rel="canonical" href="https://thunderhorsetuning.com/rob-dawson/rally-2016/">
+  <link rel="icon" href="https://thunderhorsetuning.com/assets/logos/thunderhorse-badge-red.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
+  <style>
+    :root {
+      --ink: #0f0f14;
+      --paper: #f7f6ef;
+      --muted: #51535b;
+      --rule: #ccccc2;
+      --red: #b20a12;
+      --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.5 "Barlow", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+    h1, h2, h3, p, figure, ul { margin: 0; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+    h1 { font-size: clamp(3.2rem, 6.4vw, 5.65rem); line-height: 1.06; }
+    h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); }
+    p { text-wrap: pretty; }
+    p + p { margin-top: 1rem; }
+    a { color: var(--red); text-underline-offset: .2em; text-decoration-thickness: 1px; font-weight: 600; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid #005c99; outline-offset: 4px; }
+    nav :focus-visible { outline-color: white; }
+    .wrap { width: min(89%, 68rem); margin-inline: auto; }
+    header { background: var(--ink); color: var(--paper); }
+    nav { display: flex; justify-content: space-between; gap: .7rem; align-items: center; padding-block: .95rem; }
+    nav a { color: inherit; font-size: 1rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; font: 700 1.08rem/1 var(--display); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; }
+    .brand img { width: 2.65rem; height: 2.65rem; object-fit: contain; }
+    .brand small { display: block; margin-top: .32rem; color: #d4d8dc; font: 500 .72rem/1 var(--display); letter-spacing: .22em; }
+    .hero { display: grid; grid-template-columns: 51% 45%; gap: 4%; align-items: center; padding-block: clamp(2.5rem,4.8vw,4rem); }
+    .hero p { margin-top: 1.35rem; max-width: 43ch; font-size: clamp(1.18rem,1.6vw,1.38rem); line-height: 1.43; }
+    .watch, .play { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; }
+    .watch { margin-top: 1.6rem; padding: .7rem 1.28rem; background: var(--red); color: white; font-weight: 700; text-decoration: none; border-radius: .16rem; }
+    .watch:hover { background: #8e080f; }
+    .watch::before, .play::before { content: ""; width: 0; height: 0; border-block: .33em solid transparent; border-left: .55em solid currentColor; }
+    .plate svg { width: 100%; display: block; }
+    figcaption { text-align: center; font-weight: 600; margin-top: .85rem; font-size: 1rem; }
+    .timing, .event { display: grid; grid-template-columns: 34% minmax(0,1fr); gap: 7%; padding-block: clamp(2rem,4.7vw,3.75rem); border-top: 2px solid var(--ink); }
+    .timing h2, .event h2 { margin-bottom: 1.1rem; }
+    .timing p, .event p { max-width: 52ch; }
+    .timing h3 { font-size: 1.45rem; font-weight: 500; }
+    .timing .guide { max-width: none; font-size: 1rem; color: var(--muted); margin-top: .28rem; }
+    .timing .sources, .event .sources { margin-top: 1.35rem; font-size: 1.02rem; }
+    .chart { position: relative; display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); margin-top: .95rem; }
+    .chart svg { position: absolute; width: 100%; height: 174px; pointer-events: none; }
+    .chart label { position: relative; height: 218px; cursor: pointer; }
+    .chart label:nth-of-type(1) { --point: 93px; }
+    .chart label:nth-of-type(2) { --point: 57px; }
+    .chart label:nth-of-type(3) { --point: 60px; }
+    .chart label:nth-of-type(4) { --point: 36px; }
+    .chart label:nth-of-type(5) { --point: 30px; }
+    .chart label:nth-of-type(6) { --point: 138px; }
+    .chart label:nth-of-type(7) { --point: 93px; }
+    .chart input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+    .plot { font-weight: 600; font-size: 1rem; display: block; text-align: center; height: 100%; border-inline-start: 1px solid #17171615; }
+    .chart label:last-child .plot { border-inline-end: 1px solid #17171615; }
+    .plot b { position: absolute; inset: calc(var(--point) - 31px) 0 auto 0; }
+    .chart label:nth-of-type(6) b { top: calc(var(--point) + 7px); }
+    .plot i { position: absolute; left: 50%; top: var(--point); translate: -50% -50%; width: 10px; height: 10px; background: var(--ink); border-radius: 50%; }
+    .plot span { display: grid; place-items: center; position: absolute; bottom: 0; width: 100%; height: 44px; border-top: 1px solid var(--ink); }
+    .chart label:hover .plot { background: #0f0f1408; }
+    .chart input:focus-visible + .plot { outline: 3px solid #005c99; outline-offset: -3px; }
+    .chart input:checked + .plot { color: var(--red); background: #b20a1209; }
+    .chart input:checked + .plot i { background: var(--red); width: 14px; height: 14px; box-shadow: 0 0 0 3px var(--paper); }
+    .chart input:checked + .plot span { background: var(--red); color: white; border-color: var(--red); }
+    .readout { border-top: 1px solid var(--rule); padding-block: 1rem; font-size: 1.02rem; }
+    .readout strong { display: block; margin-bottom: .3rem; font-size: 1.19rem; }
+    .readout a { display: inline-block; margin-top: .4rem; }
+    details { border-block: 1px solid var(--rule); }
+    summary { color: var(--red); cursor: pointer; padding-block: .75rem; font-weight: 600; font-size: 1rem; }
+    .event time { display: block; font-weight: 600; font-size: 1.05rem; color: var(--red); margin-bottom: .6rem; }
+    .event-copy { align-self: start; }
+    table { width: 100%; border-collapse: collapse; font-size: 1.07rem; text-align: right; }
+    caption { font: 500 1.4rem/1.3 var(--display); text-align: left; margin-bottom: .85rem; }
+    thead { font-size: .94rem; background: var(--ink); color: white; }
+    th, td { padding: .53rem .65rem; }
+    th { font-weight: 600; }
+    tbody tr { border-bottom: 1px solid var(--rule); }
+    tr > :first-child, .videos tr > :nth-child(2) { text-align: left; }
+    .videos { table-layout: fixed; }
+    .videos thead th:nth-child(1) { width: 16%; }
+    .videos thead th:nth-child(3) { width: 18%; }
+    .videos thead th:nth-child(4) { width: 24%; }
+    .videos td { padding-block: .28rem; }
+    .videos small { display: block; font-size: .9rem; line-height: 1.3; color: var(--muted); margin-bottom: .15rem; }
+    .videos tr:has(.play:hover), .videos tr:focus-within { background: #b20a1208; }
+    .play { min-height: 44px; justify-content: flex-end; min-width: 4.6rem; font-weight: 700; }
+    .none { display: inline-flex; min-height: 44px; align-items: center; font-size: .93rem; color: var(--muted); }
+    #sunday { padding-top: 2.25rem; }
+    .split-table { font-size: 1rem; }
+    .split-table th, .split-table td { padding: .45rem .4rem; }
+    .split-table thead tr:first-child > th:not(:first-child) { text-align: center; }
+    .split-table thead tr:last-child > th { text-align: right; }
+    .split-table tr > :nth-child(even) { border-inline-start: 1px solid var(--rule); }
+    .split-table thead tr:last-child th { border: 0; }
+    .split-table tbody th { white-space: nowrap; }
+    footer { display: flex; gap: 1rem; justify-content: space-between; flex-wrap: wrap; align-items: center; padding-block: 1.65rem 2.35rem; border-top: 2px solid var(--ink); font-size: 1.03rem; }
+    @media (min-width: 52rem) and (min-height: 48rem) { .event-copy { position: sticky; top: 2rem; } }
+    @media (max-width: 52rem) {
+      .timing, .event { grid-template-columns: 1fr; gap: 1.5rem; }
+      .timing p, .event p { max-width: 63ch; }
+      .hero { grid-template-columns: 1fr 44%; gap: 3%; }
+      h1 { font-size: 3.6rem; }
+    }
+    @media (max-width: 44rem) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 2rem; }
+      h1 { font-size: clamp(2.85rem, 10.5vw, 4.1rem); }
+      .hero p { margin-top: 1rem; }
+      .watch { margin-top: 1.1rem; }
+      .plate { width: min(98%, 23rem); margin-inline: auto; }
+      figcaption { margin-top: .32rem; }
+    }
+    @media (max-width: 30rem) {
+      .wrap { width: 91%; }
+      .brand { font-size: .9rem; gap: .36rem; }
+      .brand img { width: 2.2rem; height: 2.2rem; }
+      .brand small { font-size: .64rem; }
+      nav a { font-size: .94rem; }
+      .plot { font-size: .88rem; }
+      th, td { padding-inline: .3rem; }
+      .videos { font-size: 1rem; }
+      .videos small { font-size: .84rem; }
+      .play { min-width: 3.4rem; gap: .35rem; }
+      .split-table, .split-table thead { font-size: .83rem; }
+      .split-table th, .split-table td { padding: .45rem .2rem; }
+      .readout { font-size: 1rem; }
+    }
+    @media print {
+      header, .watch, footer, .interactive { display: none; }
+      .wrap { width: 100%; }
+      .hero, .timing, .event { display: block; }
+      .plate { max-width: 18rem; margin: 1rem auto; }
+      .event-copy { position: static; margin-bottom: 1rem; }
+      thead { background: white; color: black; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="https://thunderhorsetuning.com/">
+        <img src="https://thunderhorsetuning.com/assets/logos/thunderhorse-badge-cream.png" alt="" width="45" height="45">
+        <span>Thunderhorse <small>Tuning</small></span>
+      </a>
+      <a href="../index.html">Rob Dawson’s story</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>One second at<br>Meegans Run</h1>
+        <p>On October 30, 2016, Rob Dawson and co-driver Steven Harrell trailed by 14 seconds with one stage to go. They made up 15 in their Volkswagen Golf GTI and took second in Sunday’s Open 2WD Light class by a single second.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=lUf0HrD1aSA">Watch the final stage</a>
+      </div>
+      <figure class="plate">
+        <svg viewBox="0 0 560 343" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <g id="wheel" stroke="var(--ink)">
+              <circle r="43" fill="var(--ink)"/>
+              <circle r="36" stroke="#64646a" fill="none" stroke-width="1.5" stroke-dasharray="13 6 2 2"/>
+              <circle r="29" fill="var(--paper)"/>
+              <circle r="24" fill="none" stroke-width="3"/>
+              <circle r="16.5" fill="none" stroke-width="10.5" stroke-dasharray="4 4.64"/>
+              <circle r="6.5" fill="var(--ink)"/>
+            </g>
+          </defs>
+          <g fill="var(--red)" transform="translate(151 5) skewX(-12) scale(1 .89)" fill-rule="evenodd">
+            <path d="M7 139H72V97H25Q0 97 0 72V25Q0 0 25 0H85Q110 0 110 25V147Q110 172 85 172H7ZM38 33V65H72V33Z"/>
+            <path d="M128 16L162 0H188V172H147V42L128 49Z"/>
+            <path d="M208 0H294Q318 0 318 24V62Q318 77 304 83Q318 89 318 104V148Q318 172 294 172H208V139H278V101H225V69H278V33H208Z"/>
+          </g>
+          <path d="M45 134h60m-75 9h74m-23 9h21m367-18h42m-44 9h70m-73 9h44" stroke="var(--red)" stroke-width="4"/>
+          <g stroke="var(--ink)" stroke-linejoin="round">
+            <path d="M7 327H553" stroke-width="2"/>
+            <path d="M38 287L44 239L59 228L178 216L250 159Q261 151 278 150L443 149L469 151L503 215L509 274L492 291L473 296H76Z" fill="var(--paper)" stroke-width="4"/>
+            <path d="M183 219L254 163L451 160L479 213Z" fill="var(--ink)" stroke-width="2"/>
+            <path d="M211 211L264 169L342 168L337 211ZM355 168L443 167L462 207L350 211Z" fill="#d8d9d2"/>
+            <path d="M355 170L422 208M444 171L373 209M261 171L318 211" fill="none" stroke-width="5"/>
+            <path d="M237 211L243 201L270 200L275 190L282 200L299 204L303 213ZM385 209L398 196L420 191L442 209Z" fill="var(--ink)"/>
+            <path d="M311 213L303 199L307 183L321 180L330 185L322 215Z" fill="var(--ink)"/>
+            <path d="M205 219L199 235V279L333 278L339 217M58 232L194 222L494 218M183 280H355" fill="none" stroke-width="1.8"/>
+            <path d="M220 216L214 208L228 197L242 197L239 210L231 211L230 216M312 227H329V231H312Z" fill="var(--ink)"/>
+            <path d="M50 236L69 235L67 250L41 252M481 224L505 222L507 244H484Z" fill="var(--red)" stroke-width="2"/>
+            <path d="M44 238L53 237L51 249L43 250Z" fill="var(--paper)"/>
+            <path d="M469 232H506M485 238H506" stroke-width="2"/>
+            <path d="M369 227H390V240H369Z" fill="none" stroke-width="1.5"/>
+            <path d="M34 262L503 250L521 252L520 267L485 268L464 287L339 297L179 297L82 288L33 284L27 271Z" fill="var(--ink)"/>
+            <path d="M55 261L506 250M180 271L375 266" stroke="var(--paper)" stroke-width="2" />
+            <path d="M75 286Q77 231 129 231Q182 231 183 286M371 285Q375 230 425 230Q478 230 479 284" fill="var(--paper)" stroke-width="9" />
+            <path d="M75 286Q77 231 129 231Q182 231 183 286M371 285Q375 230 425 230Q478 230 479 284" fill="var(--paper)" stroke-width="6"/>
+            <path d="M175 275L190 280V314L177 312ZM472 274L488 280V312L476 310Z" fill="var(--ink)"/>
+            <use href="#wheel" x="129" y="283"/>
+            <use href="#wheel" x="425" y="283"/>
+            <path d="M501 277H513V282H494Z" fill="var(--ink)"/>
+            <path d="M179 216L248 157M246 155L468 148" stroke-width="3" fill="none"/>
+            <path d="M280 153L260 120" stroke-width="2"/>
+          </g>
+        </svg>
+        <figcaption>No. 913 &nbsp; / &nbsp; 1990 VW Golf GTI Mk2</figcaption>
+      </figure>
+    </div>
+    <section class="timing" id="timing" aria-labelledby="timing-title">
+      <div>
+        <h2 id="timing-title">Seven stages on Sunday</h2>
+        <p>At the Empire State Performance Rally, Dawson and Harrell led the No. 9 Subaru of Erik Potts and Claudia Barbera-Pullen by 22 seconds after stage 19.</p>
+        <p>Then the Golf hit a rock on <a href="https://www.youtube.com/watch?v=mFH9Hg0Xxro">Charlie’s Bluff</a>. A right-front flat cost the crew their advantage. On Meegans Run, they clocked 4:01 to the Subaru’s 4:16.</p>
+        <p class="sources"><a href="https://nasarallysport.com/results/2016-Empire-State-Performance-Rally-class-detail.htm">Official stage times</a></p>
+      </div>
+      <div>
+        <div class="interactive" hidden>
+          <h3>Car 913’s lead over car 9, in seconds</h3>
+          <p class="guide" id="chart-help">Select a stage to compare times. A negative number puts the Golf behind.</p>
+          <div class="chart" role="radiogroup" aria-label="Sunday stage" aria-describedby="chart-help">
+            <svg viewBox="0 0 700 174" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="96" x2="700" y2="96" stroke="#82837d" stroke-dasharray="5 4"/>
+              <polyline points="50,93 150,57 250,60 350,36 450,30 550,138 650,93" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <label>
+              <input type="radio" name="split" value="15" aria-label="SS15, Radio Tower 1, car 913 1s ahead">
+              <span class="plot" aria-hidden="true"><b>+1</b><i></i><span>SS15</span></span>
+            </label>
+            <label>
+              <input type="radio" name="split" value="16" aria-label="SS16, Millbrook 1, car 913 13s ahead">
+              <span class="plot" aria-hidden="true"><b>+13</b><i></i><span>SS16</span></span>
+            </label>
+            <label>
+              <input type="radio" name="split" value="17" aria-label="SS17, Radio Tower 2, car 913 12s ahead">
+              <span class="plot" aria-hidden="true"><b>+12</b><i></i><span>SS17</span></span>
+            </label>
+            <label>
+              <input type="radio" name="split" value="18" aria-label="SS18, Millbrook 2, car 913 20s ahead">
+              <span class="plot" aria-hidden="true"><b>+20</b><i></i><span>SS18</span></span>
+            </label>
+            <label>
+              <input type="radio" name="split" value="19" aria-label="SS19, Meegans Run 3, car 913 22s ahead">
+              <span class="plot" aria-hidden="true"><b>+22</b><i></i><span>SS19</span></span>
+            </label>
+            <label>
+              <input type="radio" name="split" value="20" aria-label="SS20, Charlie’s Bluff 3, car 913 14s behind">
+              <span class="plot" aria-hidden="true"><b>-14</b><i></i><span>SS20</span></span>
+            </label>
+            <label>
+              <input type="radio" name="split" value="21" aria-label="SS21, Meegans Run 4, car 913 1s ahead" checked>
+              <span class="plot" aria-hidden="true"><b>+1</b><i></i><span>SS21</span></span>
+            </label>
+          </div>
+          <div class="readout" role="status" aria-live="polite" aria-atomic="true"></div>
+        </div>
+        <details open>
+          <summary>Sunday’s stage times and running totals</summary>
+          <table class="split-table" aria-label="Dawson and Potts on Sunday. Times in minutes and seconds. Gap from Dawson’s perspective.">
+            <thead>
+              <tr><th scope="col" rowspan="2">Stage</th><th scope="colgroup" colspan="2">Stage time</th><th scope="colgroup" colspan="2">Running total</th><th scope="col" rowspan="2">Gap</th></tr>
+              <tr><th scope="col">913</th><th scope="col">9</th><th scope="col">913</th><th scope="col">9</th></tr>
+            </thead>
+            <tbody>
+            <tr><th scope="row">SS15</th><td>2:21</td><td>2:22</td><td>2:21</td><td>2:22</td><td>1s ahead</td></tr>
+            <tr><th scope="row">SS16</th><td>6:49</td><td>7:01</td><td>9:10</td><td>9:23</td><td>13s ahead</td></tr>
+            <tr><th scope="row">SS17</th><td>2:19</td><td>2:18</td><td>11:29</td><td>11:41</td><td>12s ahead</td></tr>
+            <tr><th scope="row">SS18</th><td>6:50</td><td>6:58</td><td>18:19</td><td>18:39</td><td>20s ahead</td></tr>
+            <tr><th scope="row">SS19</th><td>3:44</td><td>3:46</td><td>22:03</td><td>22:25</td><td>22s ahead</td></tr>
+            <tr><th scope="row">SS20</th><td>7:58</td><td>7:22</td><td>30:01</td><td>29:47</td><td>14s behind</td></tr>
+            <tr><th scope="row">SS21</th><td>4:01</td><td>4:16</td><td>34:02</td><td>34:03</td><td>1s ahead</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </div>
+    </section>
+    <section class="event" id="black-river" aria-labelledby="black-title">
+      <div class="event-copy">
+        <time datetime="2016-09-17">September 17, 2016</time>
+        <h2 id="black-title">Black River Stages</h2>
+        <p>In Harrisville, New York, the Golf cut a right-rear tire at the railroad crossing on <a href="https://www.youtube.com/watch?v=HxVSsvf2hho">Jayville Out</a>. Dawson and Harrell then set the quickest two-wheel-drive car time on <a href="https://nasarallysport.com/results/2016-Black-River-Stages-class-detail.htm">four straight stages</a>, SS4 through SS7.</p>
+        <p>Harrell’s <a href="https://www.youtube.com/watch?v=6UPmzmpeGr8">last video from Black River</a> tells the rest. A few hundred feet into Henry, the right-front CV joint broke. <a href="https://nasarallysport.com/results/2016-Black-River-Stages-dnfs.htm">Their rally ended there.</a></p>
+        <p class="sources"><a href="https://www.youtube.com/playlist?list=PLY29ShfDtZWar6HeN2_BIJ4bJ7RJ25xdn">Watch all 7 Black River onboards</a></p>
+        <p class="sources"><a href="https://www.youtube.com/watch?v=rDx58U99I8M">NASA Rally Sport’s Black River clip (0:39)</a></p>
+      </div>
+      <div>
+        <table class="videos">
+          <caption>Saturday, September 17</caption>
+          <thead><tr><th scope="col">Stage</th><th scope="col">Road</th><th scope="col">Time</th><th scope="col">Video</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SS1</th><td>Thomlinson 1<small>Caught a car ahead</small></td><td>4:43</td><td><a class="play" aria-label="5:07 video. Watch Black River SS1, Thomlinson 1, on YouTube" href="https://www.youtube.com/watch?v=1Z4Q4hn0fI0">5:07</a></td></tr>
+            <tr><th scope="row">SS2</th><td>Jayville In</td><td>5:33</td><td><a class="play" aria-label="6:24 video. Watch Black River SS2, Jayville In, on YouTube" href="https://www.youtube.com/watch?v=0OengnONmSI">6:24</a></td></tr>
+            <tr><th scope="row">SS3</th><td>Jayville Out<small>Right-rear flat</small></td><td>5:36</td><td><a class="play" aria-label="6:25 video. Watch Black River SS3, Jayville Out, on YouTube" href="https://www.youtube.com/watch?v=HxVSsvf2hho">6:25</a></td></tr>
+            <tr><th scope="row">SS4</th><td>Thomlinson 2</td><td>4:28</td><td><span class="none">No clip</span></td></tr>
+            <tr><th scope="row">SS5</th><td>Goose Pond In</td><td>5:06</td><td><a class="play" aria-label="5:47 video. Watch Black River SS5, Goose Pond In, on YouTube" href="https://www.youtube.com/watch?v=uRppr2DmgS0">5:47</a></td></tr>
+            <tr><th scope="row">SS6</th><td>Goose Pond Out</td><td>5:06</td><td><a class="play" aria-label="5:52 video. Watch Black River SS6, Goose Pond Out, on YouTube" href="https://www.youtube.com/watch?v=g6ZuCewieOg">5:52</a></td></tr>
+            <tr><th scope="row">SS7</th><td>West Texas 1</td><td>6:04</td><td><a class="play" aria-label="6:53 video. Watch Black River SS7, West Texas 1, on YouTube" href="https://www.youtube.com/watch?v=enT1FZkFeYE">6:53</a></td></tr>
+            <tr><th scope="row">SS8</th><td>Henry 1<small>Broken CV joint</small></td><td>DNF</td><td><a class="play" aria-label="2:28 video. Watch Black River SS8, Henry 1, on YouTube" href="https://www.youtube.com/watch?v=6UPmzmpeGr8">2:28</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="event" id="empire-state" aria-labelledby="empire-title">
+      <div class="event-copy">
+        <time datetime="2016-10-29">October 29–30, 2016</time>
+        <h2 id="empire-title">Empire State Performance Rally</h2>
+        <p>Six weeks later, the crew returned in the Golf for 21 stages in Narrowsburg, New York. A left-front flat on Ranger Run came early on Saturday. They still won Open 2WD Light that day in <strong>1:09:47</strong>.</p>
+        <p>On <a href="#sunday">Sunday</a> they took second in the same class, 34:02 to 34:03. Across both days their time of <strong>1:43:49</strong> placed them <a href="https://nasarallysport.com/results/2016-Empire-State-Performance-Rally-class.htm">second in two-wheel drive at the NASA National Rally Championship</a>.</p>
+        <p class="sources"><a href="https://www.youtube.com/playlist?list=PLY29ShfDtZWaCHI8rJKukYLqFhjfLXHdn">Watch all 21 Empire State onboards</a></p>
+        <p class="sources"><a href="https://www.youtube.com/watch?v=AQpYuUAIm6E">NASA Rally Sport’s Empire State clip (0:53)</a></p>
+      </div>
+      <div>
+        <table class="videos">
+          <caption>Saturday, October 29</caption>
+          <thead><tr><th scope="col">Stage</th><th scope="col">Road</th><th scope="col">Time</th><th scope="col">Video</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SS1</th><td>Short Cut 1</td><td>2:29</td><td><a class="play" aria-label="3:09 video. Watch Empire State SS1, Short Cut 1, on YouTube" href="https://www.youtube.com/watch?v=sRJFmHEdyT8">3:09</a></td></tr>
+            <tr><th scope="row">SS2</th><td>Ranger Run 1<small>Left-front flat</small></td><td>7:12</td><td><a class="play" aria-label="8:00 video. Watch Empire State SS2, Ranger Run 1, on YouTube" href="https://www.youtube.com/watch?v=F2JkX7X9kQ0">8:00</a></td></tr>
+            <tr><th scope="row">SS3</th><td>Short Cut 2</td><td>2:27</td><td><a class="play" aria-label="3:01 video. Watch Empire State SS3, Short Cut 2, on YouTube" href="https://www.youtube.com/watch?v=edtrlNU3MBo">3:01</a></td></tr>
+            <tr><th scope="row">SS4</th><td>Ranger Run 2</td><td>7:30</td><td><a class="play" aria-label="7:08 video. Watch Empire State SS4, Ranger Run 2, on YouTube" href="https://www.youtube.com/watch?v=Rhs_KJgtdBk">7:08</a></td></tr>
+            <tr><th scope="row">SS5</th><td>Short Cut 3</td><td>2:22</td><td><a class="play" aria-label="2:52 video. Watch Empire State SS5, Short Cut 3, on YouTube" href="https://www.youtube.com/watch?v=o6HlYoyBWFA">2:52</a></td></tr>
+            <tr><th scope="row">SS6</th><td>Mortimer 1</td><td>6:16</td><td><a class="play" aria-label="6:45 video. Watch Empire State SS6, Mortimer 1, on YouTube" href="https://www.youtube.com/watch?v=0-mX-sAmQRs">6:45</a></td></tr>
+            <tr><th scope="row">SS7</th><td>Lake Crossing 1</td><td>4:04</td><td><a class="play" aria-label="4:34 video. Watch Empire State SS7, Lake Crossing 1, on YouTube" href="https://www.youtube.com/watch?v=ZaIb-gCwOZ8">4:34</a></td></tr>
+            <tr><th scope="row">SS8</th><td>Mortimer 2</td><td>6:08</td><td><a class="play" aria-label="6:45 video. Watch Empire State SS8, Mortimer 2, on YouTube" href="https://www.youtube.com/watch?v=Eej3_59rz70">6:45</a></td></tr>
+            <tr><th scope="row">SS9</th><td>Lake Crossing 2</td><td>4:03</td><td><a class="play" aria-label="4:28 video. Watch Empire State SS9, Lake Crossing 2, on YouTube" href="https://www.youtube.com/watch?v=SiY0gUBRzu8">4:28</a></td></tr>
+            <tr><th scope="row">SS10</th><td>Mortimer 3</td><td>6:05</td><td><a class="play" aria-label="6:47 video. Watch Empire State SS10, Mortimer 3, on YouTube" href="https://www.youtube.com/watch?v=dc8zWlH3OFo">6:47</a></td></tr>
+            <tr><th scope="row">SS11</th><td>Meegans Run 1</td><td>3:42</td><td><a class="play" aria-label="4:44 video. Watch Empire State SS11, Meegans Run 1, on YouTube" href="https://www.youtube.com/watch?v=LRWqiFlnO64">4:44</a></td></tr>
+            <tr><th scope="row">SS12</th><td>Charlie’s Bluff 1</td><td>6:54</td><td><a class="play" aria-label="7:39 video. Watch Empire State SS12, Charlie’s Bluff 1, on YouTube" href="https://www.youtube.com/watch?v=r6FeEc3YXm8">7:39</a></td></tr>
+            <tr><th scope="row">SS13</th><td>Meegans Run 2</td><td>3:41</td><td><a class="play" aria-label="4:49 video. Watch Empire State SS13, Meegans Run 2, on YouTube" href="https://www.youtube.com/watch?v=JIxMiDoTNeM">4:49</a></td></tr>
+            <tr><th scope="row">SS14</th><td>Charlie’s Bluff 2</td><td>6:54</td><td><a class="play" aria-label="8:37 video. Watch Empire State SS14, Charlie’s Bluff 2, on YouTube" href="https://www.youtube.com/watch?v=8rHq_ueo1oM">8:37</a></td></tr>
+          </tbody>
+        </table>
+        <div id="sunday">
+        <table class="videos">
+          <caption>Sunday, October 30</caption>
+          <thead><tr><th scope="col">Stage</th><th scope="col">Road</th><th scope="col">Time</th><th scope="col">Video</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SS15</th><td>Radio Tower 1</td><td>2:21</td><td><a class="play" aria-label="2:52 video. Watch Empire State SS15, Radio Tower 1, on YouTube" href="https://www.youtube.com/watch?v=e4vdV9JaCdo">2:52</a></td></tr>
+            <tr><th scope="row">SS16</th><td>Millbrook 1</td><td>6:49</td><td><a class="play" aria-label="7:29 video. Watch Empire State SS16, Millbrook 1, on YouTube" href="https://www.youtube.com/watch?v=RCH6aRoujCM">7:29</a></td></tr>
+            <tr><th scope="row">SS17</th><td>Radio Tower 2</td><td>2:19</td><td><a class="play" aria-label="2:52 video. Watch Empire State SS17, Radio Tower 2, on YouTube" href="https://www.youtube.com/watch?v=4AUIKpy016k">2:52</a></td></tr>
+            <tr><th scope="row">SS18</th><td>Millbrook 2</td><td>6:50</td><td><a class="play" aria-label="7:31 video. Watch Empire State SS18, Millbrook 2, on YouTube" href="https://www.youtube.com/watch?v=ckPE-xf-G40">7:31</a></td></tr>
+            <tr><th scope="row">SS19</th><td>Meegans Run 3</td><td>3:44</td><td><a class="play" aria-label="4:38 video. Watch Empire State SS19, Meegans Run 3, on YouTube" href="https://www.youtube.com/watch?v=bj_gLWUk2ew">4:38</a></td></tr>
+            <tr><th scope="row">SS20</th><td>Charlie’s Bluff 3<small>Right-front flat</small></td><td>7:58</td><td><a class="play" aria-label="8:42 video. Watch Empire State SS20, Charlie’s Bluff 3, on YouTube" href="https://www.youtube.com/watch?v=mFH9Hg0Xxro">8:42</a></td></tr>
+            <tr><th scope="row">SS21</th><td>Meegans Run 4<small>Final stage</small></td><td>4:01</td><td><a class="play" aria-label="5:11 video. Watch Empire State SS21, Meegans Run 4, on YouTube" href="https://www.youtube.com/watch?v=lUf0HrD1aSA">5:11</a></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>In-car footage by <a href="https://www.youtube.com/@SteveHarrellRally">Steve Harrell Rally</a></span>
+    <a href="../index.html">Rob Dawson’s story</a>
+  </footer>
+  <script>
+    const roads = document.querySelectorAll("#sunday tbody tr");
+    const chart = document.querySelector(".interactive");
+    const table = document.querySelector(".split-table");
+    const readout = chart.querySelector(".readout");
+
+    function showSplit() {
+      const stage = Number(chart.querySelector(":checked").value);
+      const index = stage - 15;
+      const [, golf, subaru, totalGolf, totalSubaru, gap] =
+        Array.from(table.tBodies[0].rows[index].cells, cell => cell.textContent);
+      const title = document.createElement("strong");
+      title.textContent = roads[index].cells[1].firstChild.textContent + " · " + gap;
+      const video = document.createElement("a");
+      video.href = roads[index].querySelector(".play").href;
+      video.textContent = "Watch SS" + stage + " on YouTube";
+      readout.replaceChildren(title,
+        "Dawson ran " + golf + " to Potts’ " + subaru +
+        ". Sunday totals were " + totalGolf + " for the Golf and " + totalSubaru + " for the Subaru.",
+        document.createElement("br"), video);
+    }
+
+    chart.addEventListener("change", showSplit);
+    showSplit();
+    chart.hidden = false;
+    table.closest("details").open = false;
+  </script>
+</body>
+</html>
