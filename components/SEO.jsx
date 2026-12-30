@@ -5,7 +5,7 @@
      · <title> + description + robots + canonical
      · Open Graph (og:*) + Twitter Card
      · LocalBusiness JSON-LD (once, all routes)
-     · FAQPage JSON-LD (dynoai route only)
+     · FAQPage JSON-LD (services route only)
    ================================================================ */
 
 const SITE_URL = 'https://thunderhorsetuning.com';
@@ -17,29 +17,30 @@ const BUSINESS_IMAGE = SITE_URL + '/assets/photos/dyno-rider-plaid.jpg';
 /* ── Per-route copy ─────────────────────────────────────────── */
 const PAGE_META = {
   home: {
-    title: 'Thunderhorse Tuning | Precision V-Twin Dyno Tuning — Utica, NY',
-    description: 'Professional motorcycle dyno tuning in Utica, NY. V-twin specialists — Harley, Indian & Ducati. Powered by DynoAI: 97.5% VE accuracy. Tunes from $650.',
+    title: 'Motorcycle Dyno Tuning in Utica, NY | Thunderhorse Tuning',
+    description: 'Get a custom motorcycle dyno tune in Utica, NY. We specialize in Harley-Davidson and Indian V-twins. See pricing and request a date at 609 Columbia St.',
     path: '/',
   },
   services: {
-    title: 'Dyno Tuning Services & Pricing | Thunderhorse, Utica NY',
-    description: 'Full dyno tunes from $650, diagnostic & correction from $300. V-twin builds — Stage 1 to forced induction. Group & event tuning across Central NY.',
+    title: 'Dyno Tuning Prices in Utica, NY | Thunderhorse Tuning',
+    description: 'Compare full dyno tunes from $650, diagnostics from $300 and custom build quotes. Ask about group tuning for five or more bikes in Central New York.',
     path: '/services/',
   },
   dynoai: {
-    title: 'DynoAI — Motorcycle ECU Calibration | Thunderhorse Tuning',
-    description: 'DynoAI uses physics-based volumetric-efficiency modeling for 97.5% VE accuracy from one WOT pull. 60–70% less dyno time. Written in-house by Rob Dawson.',
+    title: 'DynoAI Motorcycle ECU Calibration | Thunderhorse Tuning',
+    description: 'See how Rob Dawson uses DynoAI at our Utica shop to review air-fuel ratios, map fuel delivery and check your motorcycle on the dyno.',
     path: '/dynoai/',
   },
   book: {
-    title: 'Book a Dyno Tune | Thunderhorse Tuning — Utica, NY',
-    description: 'Schedule your motorcycle dyno tune online. Free 30-min consult. Full tunes from $650. Confirmed within 24 hours. V-twin specialists.',
+    title: 'Request a Dyno Tune in Utica, NY | Thunderhorse Tuning',
+    description: 'Choose a preferred date at least two weeks ahead for motorcycle dyno tuning in Utica. We confirm by email. You can also schedule a 30-minute consultation.',
     path: '/book/',
   },
   dyno: {
     title: 'Dyno Results Dashboard | Thunderhorse Tuning',
     description: 'Live dyno results — peak power, torque, AFR, and knock monitoring. Powered by DynoAI proprietary calibration software.',
     path: '/dyno/',
+    robots: 'noindex, nofollow',
   },
   status: {
     title: 'Live Tune Status | Thunderhorse Tuning',
@@ -58,13 +59,13 @@ const PAGE_META = {
 /* ── LocalBusiness JSON-LD ──────────────────────────────────── */
 const LOCAL_BUSINESS_LD = {
   '@context': 'https://schema.org',
-  '@type': ['LocalBusiness', 'AutoRepair'],
+  '@type': ['LocalBusiness', 'MotorcycleRepair'],
   '@id': SITE_URL + '/#business',
   name: 'Thunderhorse Tuning',
-  legalName: 'Dawson Motoring LLC',
-  description: 'Precision V-twin motorcycle dyno tuning in Utica, NY. Harley-Davidson, Indian & Ducati specialists. Proprietary DynoAI calibration software — 97.5% VE accuracy.',
-  url: SITE_URL,
-  telephone: '+16077038311',
+  legalName: 'Thunderhorse Tuning LLC',
+  description: 'Precision V-twin motorcycle dyno tuning in Utica, NY. Harley-Davidson, Indian & Ducati specialists.',
+  url: SITE_URL + '/',
+  telephone: '+13155703288',
   email: 'dawsonmotoring@gmail.com',
   logo: SITE_URL + '/assets/logos/thunderhorse-badge-red.png',
   image: BUSINESS_IMAGE,
@@ -73,13 +74,8 @@ const LOCAL_BUSINESS_LD = {
     streetAddress: '609 Columbia St',
     addressLocality: 'Utica',
     addressRegion: 'NY',
-    postalCode: '13501',
+    postalCode: '13502',
     addressCountry: 'US',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 43.100921,
-    longitude: -75.232738,
   },
   openingHoursSpecification: [
     {
@@ -117,7 +113,6 @@ const LOCAL_BUSINESS_LD = {
           '@type': 'UnitPriceSpecification',
           priceCurrency: 'USD',
           minPrice: 650,
-          maxPrice: 850,
         },
       },
       {
@@ -131,7 +126,7 @@ const LOCAL_BUSINESS_LD = {
         priceSpecification: {
           '@type': 'UnitPriceSpecification',
           priceCurrency: 'USD',
-          price: 300,
+          minPrice: 300,
         },
       },
       {
@@ -154,58 +149,10 @@ const LOCAL_BUSINESS_LD = {
       },
     ],
   },
-  sameAs: ['https://www.thunderhorsetuning.com'],
+  hasMap: 'https://www.google.com/maps/search/?api=1&query=609+Columbia+St%2C+Utica%2C+NY+13502&query_place_id=ChIJI3j3PF9H2YkR-daRS-NvUQU',
 };
 
-/* ── DynoAI FAQ JSON-LD ─────────────────────────────────────── */
-const DYNOAI_FAQ_LD = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What is DynoAI?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'DynoAI is Thunderhorse Tuning\'s proprietary ECU calibration software. It uses physics-based volumetric-efficiency (VE) modeling to achieve 97.5% VE accuracy from a single WOT pull — covering ~98% of the VE table versus ~80% with traditional methods.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How much does a motorcycle dyno tune cost?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Full dyno tunes at Thunderhorse Tuning start at $650 (most $650–$850). Diagnostic & tune correction starts at $300. Performance build tuning is quoted individually. Book a free 30-minute consult online.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How long does a dyno tune take with DynoAI?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'DynoAI uses 60–70% less dyno time than traditional methods, allowing 2–3× more bikes per day. A full tune typically requires only 2–4 pulls to dial in.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What motorcycles does Thunderhorse Tuning work on?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Thunderhorse Tuning specializes in V-twins — Harley-Davidson, Indian, and Ducati — but all bikes are welcome including sport, ADV, metric cruisers, and custom builds.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does Thunderhorse Tuning offer mobile or event tuning?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. In addition to in-house dyno tuning at 609 Columbia St, Utica NY, Thunderhorse Tuning offers group and event tuning at rallies, MC club meets, and shop events across Central New York. Minimum 5 bikes.',
-      },
-    },
-  ],
-};
-
-/* ── Services FAQ JSON-LD ───────────────────────────────────── */
+/* Keep the questions and answers identical to the visible Services FAQ. */
 const SERVICES_FAQ_LD = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -213,34 +160,22 @@ const SERVICES_FAQ_LD = {
     {
       '@type': 'Question',
       name: 'What should I bring to my tune appointment?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Bring your bike in good mechanical condition, at least half a tank of fresh premium fuel, and a list of current modifications including intake, exhaust, cam, and displacement changes.',
-      },
+      acceptedAnswer: { '@type': 'Answer', text: 'Bring the bike in mechanical good health, at least half a tank of fresh premium fuel, and a list of current mods (exhaust, intake, cams, displacement).' },
     },
     {
       '@type': 'Question',
-      name: 'How long does a full dyno tune take?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Most full dyno sessions run around 2–3 hours with DynoAI, depending on setup complexity and baseline condition.',
-      },
+      name: 'How long does a full dyno tune usually take?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Most sessions are 2–3 hours with DynoAI, depending on setup complexity and baseline condition. You leave with before/after dyno sheets.' },
     },
     {
       '@type': 'Question',
-      name: 'What affects final pricing?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Final cost depends on service type, hardware complexity, and troubleshooting required. Full tunes generally start at $650 and diagnostic correction starts at $300.',
-      },
+      name: 'What changes the final price?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Complex hardware combinations, troubleshooting time, and custom build requirements can shift pricing. We confirm scope before the session starts.' },
     },
     {
       '@type': 'Question',
-      name: 'Do you offer group or event tuning?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Thunderhorse offers group and event tuning across Central New York with a five-bike minimum.',
-      },
+      name: 'Do you handle group or event tuning?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Yes. Group/event service is available across Central New York for 5+ bikes. Submit a request and we will coordinate logistics and schedule.' },
     },
   ],
 };
@@ -316,11 +251,7 @@ function useSEOMeta(route) {
     setMeta('meta[name="twitter:image:alt"]',   'content', 'Thunderhorse Tuning — Precision V-Twin Dyno Tuning');
 
     // Route-specific LD
-    if (route === 'dynoai') {
-      injectLD('ld-faq', DYNOAI_FAQ_LD);
-    } else {
-      removeLD('ld-faq');
-    }
+    removeLD('ld-faq');
     if (route === 'services') {
       injectLD('ld-services-faq', SERVICES_FAQ_LD);
     } else {
@@ -342,4 +273,4 @@ function SEOMeta(props) {
   return null;
 }
 
-Object.assign(window, { SEOMeta, PAGE_META, LOCAL_BUSINESS_LD, DYNOAI_FAQ_LD, SERVICES_FAQ_LD });
+Object.assign(window, { SEOMeta, PAGE_META, LOCAL_BUSINESS_LD, SERVICES_FAQ_LD });

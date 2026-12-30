@@ -412,8 +412,8 @@ function StatusContact({ go }) {
       <StatusH2>Questions? Talk to Rob.</StatusH2>
       <p style={{ margin: '4px 0 16px', fontSize: 14, lineHeight: 1.5, color: 'var(--steel-400)' }}>You&rsquo;ll get a text the second it&rsquo;s ready. Until then, this page is the truth.</p>
       <div style={{ display: 'flex', gap: 10 }}>
-        <div style={{ flex: 1, minHeight: 44 }}><Button variant="primary" size="lg" block onClick={() => window.open('tel:+16077038311')}>Call the shop</Button></div>
-        <div style={{ flex: 1, minHeight: 44 }}><Button variant="secondary" size="lg" block onClick={() => window.open('sms:+16077038311')}>Text us</Button></div>
+        <div style={{ flex: 1, minHeight: 44 }}><Button variant="primary" size="lg" block onClick={() => window.open('tel:+13155703288')}>Call the shop</Button></div>
+        <div style={{ flex: 1, minHeight: 44 }}><Button variant="secondary" size="lg" block onClick={() => window.open('sms:+13155703288')}>Text us</Button></div>
       </div>
       <div style={{ marginTop: 10 }}>
         <Button variant="ghost" size="md" block onClick={() => go('book')}>Book your next service</Button>
@@ -421,7 +421,7 @@ function StatusContact({ go }) {
       <div style={{ marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--ink-600)', display: 'flex', flexWrap: 'wrap', gap: '6px 24px', fontFamily: 'var(--font-mono)', fontSize: 11.5, letterSpacing: '0.03em', color: 'var(--steel-400)' }}>
         <span>609 COLUMBIA ST, UTICA NY</span>
         <span>TUE–FRI 9–6 · SAT 9–3</span>
-        <span>(607) 703-8311</span>
+        <span>(315) 570-3288</span>
       </div>
     </StatusCard>
   );
@@ -441,8 +441,8 @@ function StatusGate({ state }) {
       <h1 style={{ margin: '10px 0 6px', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'clamp(30px, 8vw, 40px)', lineHeight: 1.05, letterSpacing: '-0.01em', textTransform: 'uppercase', color: 'var(--white)' }}>{copy.title}</h1>
       <p style={{ margin: '0 0 18px', fontSize: 15, lineHeight: 1.55, color: 'var(--steel-300)' }}>{copy.sub}</p>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        <Button variant="primary" size="md" onClick={() => window.open('tel:+16077038311')}>Call (607) 703-8311</Button>
-        <Button variant="secondary" size="md" onClick={() => window.open('sms:+16077038311')}>Text the shop</Button>
+        <Button variant="primary" size="md" onClick={() => window.open('tel:+13155703288')}>Call (315) 570-3288</Button>
+        <Button variant="secondary" size="md" onClick={() => window.open('sms:+13155703288')}>Text the shop</Button>
       </div>
     </StatusCard>
   );
@@ -610,7 +610,7 @@ function Status({ go }) {
       <footer style={{ marginTop: 28 }}>
         <div style={{ maxWidth: 620, margin: '0 auto', padding: '0 18px 22px', display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center', textAlign: 'center' }}>
           <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 12, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--steel-400)' }}>No guesswork. No compromise. Just results.</span>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.05em', color: 'var(--steel-600)' }}>© 2026 THUNDERHORSE TUNING · DAWSON MOTORING LLC · UTICA, NY</span>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.05em', color: 'var(--steel-600)' }}>© 2026 THUNDERHORSE TUNING · THUNDERHORSE TUNING LLC · UTICA, NY</span>
         </div>
         <div style={{ height: 6, background: 'var(--hazard)' }} />
       </footer>
