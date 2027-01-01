@@ -296,7 +296,7 @@ SEO brings traffic, but you need conversions:
 ✅ Already optimized:
 - Clear phone number (clickable on mobile)
 - "Book Now" buttons throughout
-- Square booking integration
+- Direct booking requests at /book/
 - Multiple contact methods
 - Service area clearly stated
 - Pricing transparency

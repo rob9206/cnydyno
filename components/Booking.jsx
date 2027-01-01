@@ -1,8 +1,6 @@
 /* Booking flow — bike + service form, then confirmation.
  * Submit POSTs to Netlify Forms (hidden static form in book/index.html is
- * detected at deploy time; field names must match). Also offers direct
- * booking via Square Appointments and a free consult via Calendly. */
-const SQUARE_URL = 'https://book.squareup.com/appointments/xue8icpm57kptx/location/L2V4BHTQFX0AX/services';
+ * detected at deploy time; field names must match). Calendly is for free consultations only. */
 const CALENDLY_URL = 'https://calendly.com/dawsonmotoring/30min';
 const SHOP_EMAIL = 'dawsonmotoring@gmail.com';
 const INTAKE_URL = '/intake/';
@@ -185,10 +183,9 @@ function Booking({ go }) {
             <window.ShopLink variant="primary" href={INTAKE_URL} target="_blank" rel="noopener noreferrer" iconLeft={<Ico n="CalendarDays" s={16} />}>Complete Bike Intake (5 min)</window.ShopLink>
           </div>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--text-muted)', margin: '0 0 20px' }}>Have your bike details and a list of modifications ready.</p>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--text-faint)', marginBottom: 12 }}>Other booking options</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--text-faint)', marginBottom: 12 }}>Questions about your setup?</div>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <window.ShopLink variant="primary" href={SQUARE_URL} target="_blank" rel="noopener noreferrer" iconLeft={<Ico n="Calendar" s={16} />}>Book via Square</window.ShopLink>
-            <window.ShopLink variant="secondary" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" iconLeft={<Ico n="MessageSquare" s={16} />}>Free Consultation</window.ShopLink>
+            <window.ShopLink variant="secondary" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" iconLeft={<Ico n="MessageSquare" s={16} />}>Free 30-min Consultation</window.ShopLink>
           </div>
           <div style={{ marginTop: 22, display: 'flex', gap: 12, justifyContent: 'center' }}>
             <Button variant="ghost" size="sm" onClick={() => go('home')}>Back Home</Button>
@@ -281,12 +278,11 @@ function Booking({ go }) {
             </div>
             <Button block size="lg" style={{ marginTop: 18 }} type="submit" disabled={!now || submitting} iconRight={submitting ? null : <Ico n="ArrowRight" s={18} />}>{submitting ? 'Sending…' : 'Submit Request'}</Button>
             {error && <p role="alert" style={{ fontFamily: 'var(--font-body)', fontSize: 12, color: 'var(--red-500)', textAlign: 'center', margin: '10px 0 0' }}>{error}</p>}
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: 12, color: 'var(--text-faint)', textAlign: 'center', margin: '12px 0 0' }}>No charge until your appointment is confirmed.</p>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: 12, color: 'var(--text-faint)', textAlign: 'center', margin: '12px 0 0' }}>We’ll confirm your date by email. No payment is taken here.</p>
 
             <div style={{ height: 1, background: 'var(--divider)', margin: '18px 0' }} />
-            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--text-faint)', marginBottom: 10 }}>Or book directly</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--text-faint)', marginBottom: 10 }}>Questions before you book?</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <window.ShopLink block variant="secondary" size="sm" href={SQUARE_URL} target="_blank" rel="noopener noreferrer" iconLeft={<Ico n="Calendar" s={15} />}>Book via Square</window.ShopLink>
               <window.ShopLink block variant="ghost" size="sm" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" iconLeft={<Ico n="MessageSquare" s={15} />}>Free 30-min Consultation</window.ShopLink>
             </div>
           </div>

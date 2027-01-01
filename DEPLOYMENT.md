@@ -76,7 +76,7 @@ vercel --prod
 ## Post-Deployment Checklist
 
 - [ ] Test all navigation links
-- [ ] Verify Square booking widget works
+- [ ] Verify the booking request form, bike intake and free consultation links
 - [ ] Test mobile responsiveness
 - [ ] Check all contact links (phone, email)
 - [ ] Submit sitemap to Google Search Console
