@@ -53,7 +53,7 @@ function DynoAI({ go }) {
             <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: isMobile ? '4rem' : '4.75rem', lineHeight: 0.95, textTransform: 'uppercase', color: 'var(--white)', margin: '10px 0 0' }}>Dyno<span style={{ color: 'var(--red-500)' }}>AI</span></h1>
             <p style={{ fontFamily: 'var(--font-mono)', fontSize: 15, color: 'var(--steel-200)', margin: '16px 0 0' }}>How we use your bike’s dyno data</p>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: 18, lineHeight: 1.55, color: 'var(--steel-300)', maxWidth: 560, margin: '16px 0 0' }}>
-              A bike can pull hard at full throttle and still stumble at cruising speed. DynoAI helps our tuner see which engine speeds and loads we’ve tested and where to check next.
+              A bike can pull hard at full throttle and still stumble at cruising speed. DynoAI helps <a href="/rob-dawson/" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '0.15em' }}>our tuner</a> see which engine speeds and loads we’ve tested and where to check next.
             </p>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, lineHeight: 1.55, color: 'var(--steel-300)', maxWidth: 540, margin: '14px 0 0' }}>
               Each cell in a <strong style={{ color: 'var(--bone)' }}>volumetric efficiency (VE) map</strong> estimates how much air the engine draws in at a particular speed and load. The engine computer uses that value to calculate fuel delivery.

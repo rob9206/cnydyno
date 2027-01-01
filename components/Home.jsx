@@ -151,7 +151,7 @@ function Home({ go }) {
             />
             <div style={{ alignSelf: 'center', padding: 24 }}>
               <Eyebrow>Meet the tuner</Eyebrow>
-              <h2 style={{ ...sectionTitle, fontSize: 'var(--fs-h2)' }}>Rob Dawson</h2>
+              <h2 style={{ ...sectionTitle, fontSize: 'var(--fs-h2)' }}><a href="/rob-dawson/" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '0.15em' }}>Rob Dawson</a></h2>
               <p style={{ margin: '10px 0 0', fontSize: 16, lineHeight: 1.55, color: 'var(--steel-600)' }}>
                 Rob runs the Utica shop and built DynoAI. Ask him to show you where your usual cruising RPM falls on the dyno sheet.
               </p>
