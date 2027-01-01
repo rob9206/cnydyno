@@ -1,6 +1,6 @@
 /* Services / pricing — real Thunderhorse offerings, filterable. */
 function Services({ go }) {
-  const { Card, CardTitle, Button, Badge, Tag } = window.DS;
+  const { Card, CardTitle, Badge, Tag } = window.DS;
   const { isMobile } = useViewport();
   const [filter, setFilter] = React.useState('all');
 
@@ -87,7 +87,7 @@ function Services({ go }) {
                     </li>
                   ))}
                 </ul>
-                <Button block variant={t.popular ? 'primary' : 'secondary'} style={{ marginTop: 20 }} onClick={() => go('book')}>{t.price === 'Quote' ? 'Request Quote' : 'Book Now'}</Button>
+                <window.ShopLink block variant={t.popular ? 'primary' : 'secondary'} style={{ marginTop: 20 }} href={t.id === 'tune' ? '/book/' : '/book/?service=' + t.id}>{t.price === 'Quote' ? 'Request Quote' : 'Book Now'}</window.ShopLink>
               </div>
             </Card>
           ))}
@@ -110,7 +110,7 @@ function Services({ go }) {
                   <p style={{ fontFamily: 'var(--font-body)', fontSize: 15, lineHeight: 1.5, color: 'var(--text-muted)', margin: '6px 0 0', maxWidth: 680 }}>{event.blurb}</p>
                 </div>
               </div>
-              <Button variant="secondary" onClick={() => go('book')} iconRight={<Ico n="ArrowRight" s={16} />}>Request Event Quote</Button>
+              <window.ShopLink variant="secondary" href="/book/?service=event" iconRight={<Ico n="ArrowRight" s={16} />}>Request Event Quote</window.ShopLink>
             </div>
           </Card>
         </Section>

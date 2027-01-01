@@ -4,13 +4,17 @@
 User-agent: *
 Allow: /
 
-# Internal dashboard — no SEO value, keep out of the index
+# Public shells have noindex. Allow those exact URLs so crawlers can see it.
+# Keep parameterized customer links and subpaths out of crawl.
+Allow: /dyno/$
+Allow: /intake/$
+Allow: /status/$
 Disallow: /dyno/
 
 # Customer status portal — capability URLs, no SEO value
 Disallow: /status/
 
-# Intake form is operational, not a search destination
+# Keep other intake URLs out of crawl
 Disallow: /intake/
 
 # Sitemap

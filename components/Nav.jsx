@@ -84,7 +84,7 @@ function Nav({ route, go }) {
                   <Ico n="Phone" s={14} color="var(--red-400)" /> (315) 570-3288
                 </span>
               )}
-              <window.DS.Button variant="primary" size={isTabletNav ? 'sm' : 'md'} onClick={() => go('book')} iconLeft={<Ico n="Calendar" s={16} />}>Book Your Tune</window.DS.Button>
+              <window.ShopLink variant="primary" size={isTabletNav ? 'sm' : 'md'} href="/book/" iconLeft={<Ico n="Calendar" s={16} />}>Book Your Tune</window.ShopLink>
             </div>
           </>
         )}
@@ -92,7 +92,7 @@ function Nav({ route, go }) {
         {/* mobile: book + hamburger */}
         {isMobile && (
           <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <window.DS.Button variant="primary" size="sm" onClick={() => go('book')}>Book</window.DS.Button>
+            <window.ShopLink variant="primary" size="sm" href="/book/">Book</window.ShopLink>
             <button
               onClick={() => setMenuOpen(o => !o)}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -135,7 +135,7 @@ function Nav({ route, go }) {
             </a>
           ))}
           <div style={{ padding: '14px 20px' }}>
-            <window.DS.Button block variant="primary" size="md" onClick={() => go('book')} iconLeft={<Ico n="Calendar" s={16} />}>Book Your Tune</window.DS.Button>
+            <window.ShopLink block variant="primary" size="md" href="/book/" iconLeft={<Ico n="Calendar" s={16} />}>Book Your Tune</window.ShopLink>
           </div>
           <div style={{ padding: '10px 22px 16px', display: 'flex', alignItems: 'center', gap: 8, borderTop: '1px solid var(--ink-800)' }}>
             <Ico n="Phone" s={14} color="var(--red-400)" />

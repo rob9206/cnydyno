@@ -1,6 +1,6 @@
 /* DynoAI product page — stats, how it works, live VE calculator, business case. */
 function DynoAI({ go }) {
-  const { StatReadout, Card, CardTitle, Button, Badge, Tabs } = window.DS;
+  const { StatReadout, Card, CardTitle, Badge, Tabs } = window.DS;
   const { isMobile } = useViewport();
   const [audience, setAudience] = React.useState('Customers');
 
@@ -158,8 +158,8 @@ function DynoAI({ go }) {
           </div>
         </Card>
         <div style={{ display: 'flex', gap: 14, marginTop: 24 }}>
-          <Button variant="primary" size="lg" onClick={() => go('book')} iconLeft={<Ico n="Calendar" s={18} />}>Book a Tune</Button>
-          <Button variant="secondary" size="lg" onClick={() => go('book')} iconRight={<Ico n="ArrowRight" s={18} />}>Schedule a Consultation</Button>
+          <window.ShopLink variant="primary" size="lg" href="/book/" iconLeft={<Ico n="Calendar" s={18} />}>Book a Tune</window.ShopLink>
+          <window.ShopLink variant="secondary" size="lg" href={window.CONSULT_URL} target="_blank" rel="noopener noreferrer" iconRight={<Ico n="ArrowRight" s={18} />}>Schedule a Consultation</window.ShopLink>
         </div>
       </Section>
     </div>

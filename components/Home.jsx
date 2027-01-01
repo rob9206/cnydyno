@@ -51,7 +51,7 @@ function Home({ go }) {
               <strong style={{ color: 'var(--bone)' }}>V-twin specialists. All bikes welcome.</strong> Professional motorcycle dyno tuning in Central New York — where iron meets algorithm.
             </p>
             <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-              <Button variant="primary" size="lg" onClick={() => go('book')} iconLeft={<Ico n="Calendar" s={18} />}>Book Your Tune</Button>
+              <window.ShopLink variant="primary" size="lg" href="/book/" iconLeft={<Ico n="Calendar" s={18} />}>Book Your Tune</window.ShopLink>
               <Button variant="inverse" size="lg" onClick={() => go('services')} iconRight={<Ico n="ArrowRight" s={18} />}>Services &amp; Pricing</Button>
             </div>
             <div style={{ display: 'flex', gap: 18, marginTop: 24, flexWrap: 'wrap' }}>
@@ -227,7 +227,7 @@ function Home({ go }) {
             <p style={{ fontFamily: 'var(--font-body)', fontSize: 17, color: 'var(--steel-300)', margin: '12px 0 0' }}>Full dyno tunes from $650. Book online — we’ll confirm within 24 hours.</p>
           </div>
           <div style={{ position: 'relative' }}>
-            <Button variant="primary" size="lg" onClick={() => go('book')} iconLeft={<Ico n="Calendar" s={18} />}>Book Your Tune</Button>
+            <window.ShopLink variant="primary" size="lg" href="/book/" iconLeft={<Ico n="Calendar" s={18} />}>Book Your Tune</window.ShopLink>
           </div>
         </div>
       </section>
