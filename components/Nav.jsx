@@ -81,7 +81,7 @@ function Nav({ route, go }) {
             <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: isTabletNav ? 10 : 16 }}>
               {!isTabletNav && (
                 <span style={{ display: 'flex', alignItems: 'center', gap: 7, color: 'var(--steel-300)', fontFamily: 'var(--font-mono)', fontSize: 12.5, whiteSpace: 'nowrap' }}>
-                  <Ico n="Phone" s={14} color="var(--red-400)" /> (607) 703-8311
+                  <Ico n="Phone" s={14} color="var(--red-400)" /> (315) 570-3288
                 </span>
               )}
               <window.DS.Button variant="primary" size={isTabletNav ? 'sm' : 'md'} onClick={() => go('book')} iconLeft={<Ico n="Calendar" s={16} />}>Book Your Tune</window.DS.Button>
@@ -139,7 +139,7 @@ function Nav({ route, go }) {
           </div>
           <div style={{ padding: '10px 22px 16px', display: 'flex', alignItems: 'center', gap: 8, borderTop: '1px solid var(--ink-800)' }}>
             <Ico n="Phone" s={14} color="var(--red-400)" />
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--steel-300)' }}>(607) 703-8311</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--steel-300)' }}>(315) 570-3288</span>
           </div>
         </nav>
       )}

@@ -31,14 +31,14 @@ function Footer({ go }) {
             <img src={window.ASSET + 'thunderhorse-badge-cream.png'} alt="Thunderhorse Tuning" style={{ height: 52 }} />
             <div>
               <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 17, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--bone)' }}>Thunderhorse Tuning</div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--steel-500)', marginTop: 2 }}>Dawson Motoring LLC · DynoAI</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--steel-500)', marginTop: 2 }}>Thunderhorse Tuning LLC · DynoAI</div>
             </div>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 18 }}>
             {[
-              { icon: 'MapPin', lines: ['609 Columbia St', 'Utica, NY 13501'] },
-              { icon: 'Phone', lines: ['(607) 703-8311', 'Call or text'] },
+              { icon: 'MapPin', lines: ['609 Columbia St', 'Utica, NY 13502'] },
+              { icon: 'Phone', lines: ['(315) 570-3288', 'Call or text'] },
               { icon: 'Clock', lines: ['Tue – Fri  9am – 6pm', 'Sat  9am – 3pm'] },
               { icon: 'Truck', lines: ['Group / event service', '5+ bikes · CNY'] },
             ].map(({ icon, lines }) => (
@@ -53,7 +53,7 @@ function Footer({ go }) {
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <window.DS.Button variant="primary" size="sm" onClick={() => go('book')} iconLeft={<Ico n="Calendar" s={14} />}>Book Your Tune</window.DS.Button>
-            <window.DS.Button variant="secondary" size="sm" iconLeft={<Ico n="Phone" s={14} />} onClick={() => window.open('tel:6077038311')}>Call Now</window.DS.Button>
+            <window.DS.Button variant="secondary" size="sm" iconLeft={<Ico n="Phone" s={14} />} onClick={() => window.open('tel:+13155703288')}>Call Now</window.DS.Button>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             {socialLinks.map((s) => (
@@ -80,7 +80,7 @@ function Footer({ go }) {
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 62%', display: 'block', filter: 'brightness(0.65)' }}
           />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(8,8,12,0.7) 0%, transparent 55%)' }} />
-          <div style={{ position: 'absolute', bottom: 18, right: 18, fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.05em', color: 'var(--steel-400)' }}>609 COLUMBIA ST · UTICA, NY 13501</div>
+          <div style={{ position: 'absolute', bottom: 18, right: 18, fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.05em', color: 'var(--steel-400)' }}>609 COLUMBIA ST · UTICA, NY 13502</div>
         </div>
       </div>
 
@@ -99,7 +99,7 @@ function Footer({ go }) {
             </a>
           ))}
         </div>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--steel-600)' }}>© 2026 Dawson Motoring LLC · Thunderhorse Tuning</div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--steel-600)' }}>© 2026 Thunderhorse Tuning LLC</div>
       </div>
     </footer>
   );

@@ -1,7 +1,7 @@
 # Thunderhorse Tuning Website
 
 V-twin specialists. All bikes welcome. Professional motorcycle dyno tuning
-website for Thunderhorse Tuning (Dawson Motoring LLC) in Utica, NY. Powered by
+website for Thunderhorse Tuning LLC in Utica, NY. Powered by
 DynoAI.
 
 ## About
@@ -122,11 +122,11 @@ them at the repo root.
 
 ## Contact
 
-**Thunderhorse Tuning** — Dawson Motoring LLC
-609 Columbia St, Utica, NY 13501
-Phone: (607) 703-8311
+**Thunderhorse Tuning** — Thunderhorse Tuning LLC
+609 Columbia St, Utica, NY 13502
+Phone: (315) 570-3288
 Website: [https://thunderhorsetuning.com](https://thunderhorsetuning.com)
 
 ## License
 
-© 2026 Thunderhorse Tuning · Dawson Motoring LLC · Powered by DynoAI
+© 2026 Thunderhorse Tuning LLC · Powered by DynoAI

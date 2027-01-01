@@ -2752,7 +2752,7 @@ function Nav({
     n: "Phone",
     s: 14,
     color: "var(--red-400)"
-  }), " (607) 703-8311"), /*#__PURE__*/React.createElement(window.DS.Button, {
+  }), " (315) 570-3288"), /*#__PURE__*/React.createElement(window.DS.Button, {
     variant: "primary",
     size: "md",
     onClick: () => navigate('book'),
@@ -2854,7 +2854,7 @@ function Nav({
       fontSize: 13,
       color: 'var(--steel-300)'
     }
-  }, "(607) 703-8311"))));
+  }, "(315) 570-3288"))));
 }
 Object.assign(window, {
   Nav
@@ -2911,10 +2911,10 @@ const LOCAL_BUSINESS_LD = {
   '@type': ['LocalBusiness', 'AutoRepair'],
   '@id': SITE_URL + '/#business',
   name: 'Thunderhorse Tuning',
-  legalName: 'Dawson Motoring LLC',
+  legalName: 'Thunderhorse Tuning LLC',
   description: 'Precision V-twin motorcycle dyno tuning in Utica, NY. Harley-Davidson, Indian & Ducati specialists. Proprietary DynoAI calibration software — 97.5% VE accuracy.',
   url: SITE_URL,
-  telephone: '+16077038311',
+  telephone: '+13155703288',
   email: 'dawsonmotoring@gmail.com',
   logo: SITE_URL + '/assets/logos/thunderhorse-badge-red.png',
   image: SITE_URL + '/assets/photos/dyno-rider-plaid.jpg',
@@ -2923,7 +2923,7 @@ const LOCAL_BUSINESS_LD = {
     streetAddress: '609 Columbia St',
     addressLocality: 'Utica',
     addressRegion: 'NY',
-    postalCode: '13501',
+    postalCode: '13502',
     addressCountry: 'US'
   },
   geo: {
