@@ -122,9 +122,10 @@ function Photo({
 
 // Responsive hook — subscribe to window width
 function useViewport() {
-  const [width, setWidth] = React.useState(window.innerWidth);
+  const [width, setWidth] = React.useState(1280); // Match the desktop pre-render until hydration.
   React.useEffect(() => {
-    const h = () => setWidth(window.innerWidth);
+    const h = () => setWidth(document.documentElement.clientWidth || window.innerWidth);
+    h();
     window.addEventListener('resize', h);
     return () => window.removeEventListener('resize', h);
   }, []);

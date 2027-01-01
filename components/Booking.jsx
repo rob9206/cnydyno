@@ -1,8 +1,6 @@
 /* Booking flow — bike + service form, then confirmation.
  * Submit POSTs to Netlify Forms (hidden static form in book/index.html is
- * detected at deploy time; field names must match). Also offers direct
- * booking via Square Appointments and a free consult via Calendly. */
-const SQUARE_URL = 'https://book.squareup.com/appointments/xue8icpm57kptx/location/L2V4BHTQFX0AX/services';
+ * detected at deploy time; field names must match). Calendly is for free consultations only. */
 const CALENDLY_URL = 'https://calendly.com/dawsonmotoring/30min';
 const SHOP_EMAIL = 'dawsonmotoring@gmail.com';
 const INTAKE_URL = '/intake/';
@@ -62,13 +60,24 @@ function Booking({ go }) {
   const { isMobile } = useViewport();
   const [done, setDone] = React.useState(false);
   const [submitting, setSubmitting] = React.useState(false);
+  const busy = React.useRef(false);
   const [error, setError] = React.useState(null);
   const [f, setF] = React.useState({
-    bike: '2021 Harley Street Glide', make: 'Harley-Davidson', email: '', service: 'Full Dyno Tune',
+    bike: '', make: 'Harley-Davidson', email: '', service: 'Full Dyno Tune',
     date: '', diag: false, mobile: false, notes: '',
   });
+  // Read only allowlisted options after hydration. Direct links keep their intent.
+  React.useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('service');
+    if (id === 'event') setF(s => ({ ...s, mobile: true }));
+    if (id === 'diag' || id === 'build') {
+      setF(s => ({ ...s, service: id === 'diag' ? 'Diagnostic & Correction' : 'Performance Build' }));
+    }
+  }, []);
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
-  const price = f.service === 'Full Dyno Tune' ? '650' : f.service === 'Diagnostic & Correction' ? '300' : 'Quote';
+  const diagnostic = f.service === 'Diagnostic & Correction';
+  const groupLabel = f.mobile ? 'Group / event request' : f.service;
+  const price = f.mobile ? 'Quote' : f.service === 'Full Dyno Tune' ? '650' : f.service === 'Diagnostic & Correction' ? '300' : 'Quote';
 
   /* The pages are pre-rendered to static HTML, so anything derived from
    * "today" must wait for mount — otherwise the build machine's date gets
@@ -84,7 +93,12 @@ function Booking({ go }) {
   const applySuggestion = (d) => { setDateTouched(true); setF((s) => ({ ...s, date: toISODate(d) })); };
   const dateLabel = (iso, opts) => parseISODate(iso).toLocaleDateString('en-US', opts || { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 
-  async function submit() {
+  async function submit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!now || busy.current || form.elements['bot-field'].value) return;
+    const bike = form.elements.bike.value.trim();
+    const email = form.elements.email.value.trim();
     // Re-validate against a fresh clock (the page may have sat open for days)
     // and sync `now` so the field-level message agrees with this verdict.
     const t = new Date();
@@ -95,19 +109,33 @@ function Booking({ go }) {
       setError('Fix the preferred date above to send your request.');
       return;
     }
+    if (!bike) {
+      form.elements.bike.focus();
+      setError('Enter the year, make and model of your bike.');
+      return;
+    }
+    const [local, domain] = email.split('@');
+    if (!email || !form.elements.email.validity.valid || !domain || !domain.includes('.') ||
+        local.startsWith('.') || local.endsWith('.') || local.includes('..')) {
+      form.elements.email.focus();
+      setError('Enter an email address so we can confirm your request.');
+      return;
+    }
+    busy.current = true;
+    setF(s => ({ ...s, bike, email }));
     setSubmitting(true);
     setError(null);
     const body = new URLSearchParams({
       'form-name': 'booking-request',
-      bike: f.bike,
+      bike,
       make: f.make,
-      email: f.email,
+      email,
       service: f.service,
       preferred_date: dateLabel(f.date) + ' (' + f.date + ')',
       diag: f.diag ? 'Yes (+$300)' : 'No',
       mobile: f.mobile ? 'Yes' : 'No',
       notes: f.notes || '(none)',
-      'bot-field': '',
+      'bot-field': form.elements['bot-field'].value,
     }).toString();
     try {
       const res = await fetch(FORM_ENDPOINT, {
@@ -119,20 +147,21 @@ function Booking({ go }) {
       setDone(true);
     } catch (err) {
       // Fallback: open a pre-filled email so the request still reaches the shop.
-      const subject = 'Dyno tune request — ' + f.service + ' — ' + f.bike;
+      const subject = 'Dyno tune request — ' + groupLabel + ' — ' + bike;
       const bodyText = [
         'Service: ' + f.service,
-        'Bike: ' + f.bike,
+        'Bike: ' + bike,
         'Make: ' + f.make,
-        'Email: ' + f.email,
+        'Email: ' + email,
         'Preferred date: ' + dateLabel(f.date) + ' (' + f.date + ')',
-        'Diagnostic pull: ' + (f.diag ? 'Yes (+$300)' : 'No'),
+        'Extra diagnostic pull: ' + (f.diag ? 'Yes (+$300)' : 'No'),
         'Group / event: ' + (f.mobile ? 'Yes' : 'No'),
         'Notes: ' + (f.notes || '(none)'),
       ].join('\n');
       setError('Could not submit online. Your email app will open with the request pre-filled.');
       window.location.href = 'mailto:' + SHOP_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
     } finally {
+      busy.current = false;
       setSubmitting(false);
     }
   }
@@ -146,18 +175,17 @@ function Booking({ go }) {
           </span>
           <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 32, textTransform: 'uppercase', color: 'var(--text-strong)', margin: 0 }}>Request Sent</h2>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, color: 'var(--text-muted)', margin: '12px 0 24px' }}>
-            We’ll confirm your <strong style={{ color: 'var(--text-brand)' }}>{f.service}</strong> for the <strong>{f.bike}</strong>{f.date ? <> — requested for <strong>{dateLabel(f.date, { weekday: 'long', month: 'long', day: 'numeric' })}</strong> —</> : ''} within 24 hours. Next step: complete your bike intake before drop-off. {f.mobile ? 'Include your location in the notes for mobile/event service.' : ''}
+            <strong style={{ color: 'var(--text-brand)' }}>{groupLabel}</strong> for <strong>{f.bike}</strong> on <strong>{dateLabel(f.date)}</strong>. We’ll email you to confirm {f.mobile ? 'the event details and quote' : 'the appointment'}. Your date is still pending.
           </p>
           <div style={{ height: 1, background: 'var(--divider)', margin: '8px 0 22px' }} />
           <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--text-faint)', marginBottom: 12 }}>Next step</div>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 12 }}>
-            <Button variant="primary" onClick={() => window.open(INTAKE_URL, '_blank', 'noopener')} iconLeft={<Ico n="CalendarDays" s={16} />}>Complete Bike Intake (5 min)</Button>
+            <window.ShopLink variant="primary" href={INTAKE_URL} target="_blank" rel="noopener noreferrer" iconLeft={<Ico n="CalendarDays" s={16} />}>Complete Bike Intake (5 min)</window.ShopLink>
           </div>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--text-muted)', margin: '0 0 20px' }}>Your confirmation message includes this intake link, and we’ll include it again in your 24-hour reminder if intake is still missing.</p>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--text-faint)', marginBottom: 12 }}>Or book directly</div>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--text-muted)', margin: '0 0 20px' }}>Have your bike details and a list of modifications ready.</p>
+          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--text-faint)', marginBottom: 12 }}>Questions about your setup?</div>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Button variant="primary" onClick={() => window.open(SQUARE_URL, '_blank', 'noopener')} iconLeft={<Ico n="Calendar" s={16} />}>Book via Square</Button>
-            <Button variant="secondary" onClick={() => window.open(CALENDLY_URL, '_blank', 'noopener')} iconLeft={<Ico n="MessageSquare" s={16} />}>Free Consultation</Button>
+            <window.ShopLink variant="secondary" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" iconLeft={<Ico n="MessageSquare" s={16} />}>Free 30-min Consultation</window.ShopLink>
           </div>
           <div style={{ marginTop: 22, display: 'flex', gap: 12, justifyContent: 'center' }}>
             <Button variant="ghost" size="sm" onClick={() => go('home')}>Back Home</Button>
@@ -171,18 +199,21 @@ function Booking({ go }) {
   return (
     <Section style={{ paddingTop: 56 }}>
       <Eyebrow>Book your tune</Eyebrow>
-      <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'var(--fs-section-title)', textTransform: 'uppercase', letterSpacing: '-0.01em', color: 'var(--text-strong)', margin: '8px 0 28px' }}>Reserve Dyno Time</h1>
+      <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'var(--fs-section-title)', textTransform: 'uppercase', letterSpacing: '-0.01em', color: 'var(--text-strong)', margin: '8px 0 28px' }}>Request Dyno Time</h1>
       <p style={{ margin: '-14px 0 22px', fontFamily: 'var(--font-body)', fontSize: 14, color: 'var(--text-muted)' }}>
         Already booked? <a href={INTAKE_URL} style={{ color: 'var(--text-brand)', textDecoration: 'none', fontWeight: 600 }}>Complete your intake</a>.
       </p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.4fr 0.9fr', gap: 24, alignItems: 'start' }}>
+      <form noValidate onSubmit={submit} style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.4fr 0.9fr', gap: 24, alignItems: 'start' }}>
         <Card padding="28px 30px">
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 18 }}>
-            <Input label="Year / Make / Model" value={f.bike} onChange={set('bike')} iconLeft={<Ico n="Bike" s={16} />} />
-            <Input label="Email" type="email" value={f.email} onChange={set('email')} placeholder="you@email.com" iconLeft={<Ico n="Mail" s={16} />} />
+            <Input label="Year / Make / Model" name="bike" required placeholder="e.g. 2021 Harley Street Glide" value={f.bike} onChange={set('bike')} iconLeft={<Ico n="Bike" s={16} />} />
+            <Input label="Email" name="email" required type="email" value={f.email} onChange={set('email')} placeholder="you@email.com" iconLeft={<Ico n="Mail" s={16} />} />
             <Select label="Make" value={f.make} onChange={set('make')} options={['Harley-Davidson', 'Indian', 'Ducati', 'Metric / Sport', 'Other']} />
-            <Select label="Service" value={f.service} onChange={set('service')} options={['Full Dyno Tune', 'Diagnostic & Correction', 'Performance Build']} />
+            <Select label="Service" value={f.service} onChange={e => {
+              const service = e.target.value;
+              setF(s => ({ ...s, service, diag: service === 'Diagnostic & Correction' ? false : s.diag }));
+            }} options={['Full Dyno Tune', 'Diagnostic & Correction', 'Performance Build']} />
           </div>
           <div style={{ marginTop: 18 }}>
             <Input
@@ -212,11 +243,12 @@ function Booking({ go }) {
           <div style={{ height: 1, background: 'var(--divider)', margin: '22px 0' }} />
           <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 14 }}>Options</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <Checkbox checked={f.diag} onChange={set('diag')} label="Add baseline diagnostic pull (+$300)" />
+            {diagnostic ? <span>Baseline diagnostic pull included</span> :
+              <Checkbox checked={f.diag} onChange={set('diag')} label="Add baseline diagnostic pull (+$300)" />}
             <Switch checked={f.mobile} onChange={set('mobile')} label="Group / event service (5+ bikes, CNY)" />
           </div>
           <div style={{ marginTop: 22 }}>
-            <Input label="Mods & Notes" value={f.notes} onChange={set('notes')} placeholder="Exhaust, air cleaner, cams, big bore…" iconLeft={<Ico n="StickyNote" s={16} />} />
+            <Input label="Mods & Notes" value={f.notes} onChange={set('notes')} placeholder={f.mobile ? 'Event location, bike count and modifications' : 'Exhaust, air cleaner, cams, big bore…'} iconLeft={<Ico n="StickyNote" s={16} />} />
           </div>
         </Card>
 
@@ -229,10 +261,10 @@ function Booking({ go }) {
           </div>
           <div style={{ padding: '20px 24px' }}>
             {[
-              ['Bike', f.bike],
+              ['Bike', f.bike || 'Enter your bike'],
               ['Service', f.service],
               ['Preferred date', f.date ? dateLabel(f.date, { weekday: 'short', month: 'short', day: 'numeric' }) : '—'],
-              ['Diagnostic pull', f.diag ? 'Yes (+$300)' : 'No'],
+              ['Diagnostic pull', diagnostic ? 'Included' : f.diag ? 'Yes (+$300)' : 'No'],
               ['Group / event', f.mobile ? 'Yes' : 'No'],
             ].map(([k, v]) => (
               <div key={k} style={{ display: 'flex', justifyContent: 'space-between', padding: '9px 0', borderBottom: '1px solid var(--divider)', gap: 12 }}>
@@ -244,20 +276,20 @@ function Booking({ go }) {
               <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>Est. From</span>
               <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 28, color: 'var(--text-brand)' }}>{price === 'Quote' ? 'Quote' : '$' + (f.diag && price !== 'Quote' ? (parseInt(price) + 300).toLocaleString() : price)}</span>
             </div>
-            <Button block size="lg" style={{ marginTop: 18 }} onClick={submit} disabled={submitting} iconRight={submitting ? null : <Ico n="ArrowRight" s={18} />}>{submitting ? 'Sending…' : 'Submit Request'}</Button>
-            {error && <p style={{ fontFamily: 'var(--font-body)', fontSize: 12, color: 'var(--red-500)', textAlign: 'center', margin: '10px 0 0' }}>{error}</p>}
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: 12, color: 'var(--text-faint)', textAlign: 'center', margin: '12px 0 0' }}>No charge until your appointment is confirmed.</p>
+            <Button block size="lg" style={{ marginTop: 18 }} type="submit" disabled={!now || submitting} iconRight={submitting ? null : <Ico n="ArrowRight" s={18} />}>{submitting ? 'Sending…' : 'Submit Request'}</Button>
+            {error && <p role="alert" style={{ fontFamily: 'var(--font-body)', fontSize: 12, color: 'var(--red-500)', textAlign: 'center', margin: '10px 0 0' }}>{error}</p>}
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: 12, color: 'var(--text-faint)', textAlign: 'center', margin: '12px 0 0' }}>We’ll confirm your date by email. No payment is taken here.</p>
 
             <div style={{ height: 1, background: 'var(--divider)', margin: '18px 0' }} />
-            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--text-faint)', marginBottom: 10 }}>Or book directly</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--text-faint)', marginBottom: 10 }}>Questions before you book?</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <Button block variant="secondary" size="sm" onClick={() => window.open(SQUARE_URL, '_blank', 'noopener')} iconLeft={<Ico n="Calendar" s={15} />}>Book via Square</Button>
-              <Button block variant="ghost" size="sm" onClick={() => window.open(CALENDLY_URL, '_blank', 'noopener')} iconLeft={<Ico n="MessageSquare" s={15} />}>Free 30-min Consultation</Button>
+              <window.ShopLink block variant="ghost" size="sm" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" iconLeft={<Ico n="MessageSquare" s={15} />}>Free 30-min Consultation</window.ShopLink>
             </div>
           </div>
         </Card>
-      </div>
+        <input type="text" name="bot-field" hidden tabIndex={-1} autoComplete="off" />
+      </form>
     </Section>
   );
 }
-Object.assign(window, { Booking, BookingSchedule: { MIN_LEAD_DAYS, MAX_LEAD_DAYS, CLOSED_DAYS, earliestSlot, assessDate, toISODate, parseISODate } });
+Object.assign(window, { CONSULT_URL: CALENDLY_URL, Booking, BookingSchedule: { MIN_LEAD_DAYS, MAX_LEAD_DAYS, CLOSED_DAYS, earliestSlot, assessDate, toISODate, parseISODate } });

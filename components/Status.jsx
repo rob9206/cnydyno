@@ -49,12 +49,12 @@ function statusHero(job) {
     return heroes[Math.min(job.stage, heroes.length - 1)];
   }
   const heroes = [
-    { title: 'In the queue', sub: 'Checked in, keys tagged, walk-around done. Your bike goes on the drum next.' },
-    { title: 'Baseline pulls', sub: 'Stock numbers first — so the gains you see at pickup are real, not marketing.' },
-    { title: 'DynoAI is modeling', sub: 'Your WOT pull is building the full VE model. Physics, not guesswork.' },
-    { title: 'On the dyno', sub: 'Corrected map is flashed. Verifying it against target, pull by pull.' },
-    { title: 'Final quality check', sub: 'Tune verified. Heat cycle, decel, throttle response — then it gets ridden, not just revved.' },
-    { title: 'Ready for pickup', sub: 'Dyno sheet printed, paperwork ready. Come get it — it rides like it should have from the factory.' },
+    { title: 'In the queue', sub: 'Your bike is checked in and waiting for dyno time.' },
+    { title: 'Baseline pulls', sub: 'We’re recording how your bike runs before we make changes.' },
+    { title: 'Reviewing the logs', sub: 'We use DynoAI to estimate volumetric efficiency (VE) between the points we logged.' },
+    { title: 'On the dyno', sub: 'We’re using follow-up pulls to check calibration changes.' },
+    { title: 'Final quality check', sub: 'We’re reviewing the final runs and checking the tune against your goals.' },
+    { title: 'Ready for pickup', sub: 'Your bike is ready. We can go over the results with you at pickup.' },
   ];
   const h = heroes[Math.min(job.stage, heroes.length - 1)];
   return isReady ? heroes[heroes.length - 1] : h;
@@ -128,8 +128,8 @@ function StatusHero({ job, nowMs }) {
       {(queued || showGains) && (
         <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--ink-600)', display: 'flex', flexWrap: 'wrap', gap: '14px 30px' }}>
           {queued && <StatReadout label="Bay" value={job.bay || 'BAY 1'} tone="strong" />}
-          {showGains && <StatReadout label="Peak power" value={job.numbers.tunedHp} unit="HP" tone="brand" delta={gainDelta(job.numbers.baseHp, job.numbers.tunedHp)} />}
-          {showGains && <StatReadout label="Peak torque" value={job.numbers.tunedTq} unit="LB-FT" tone="brand" delta={gainDelta(job.numbers.baseTq, job.numbers.tunedTq)} />}
+          {showGains && job.numbers.tunedHp && <StatReadout label="Peak power" value={job.numbers.tunedHp} unit="HP" tone="brand"  />}
+          {showGains && job.numbers.tunedTq && <StatReadout label="Peak torque" value={job.numbers.tunedTq} unit="LB-FT" tone="brand"  />}
         </div>
       )}
 
@@ -160,9 +160,10 @@ function StatusHero({ job, nowMs }) {
 }
 
 function gainDelta(base, tuned) {
-  const b = parseFloat(base), t = parseFloat(tuned);
-  if (!isFinite(b) || !isFinite(t) || t <= b) return undefined;
-  return '+' + (Math.round((t - b) * 10) / 10);
+  if (base == null || tuned == null || !String(base).trim() || !String(tuned).trim()) return undefined;
+  const change = Math.round((Number(tuned) - Number(base)) * 10) / 10;
+  if (!Number.isFinite(change)) return undefined;
+  return (change > 0 ? '+' : '') + change;
 }
 
 /* Normalize shop-pasted watch URLs to iframe-safe embed URLs. */
@@ -238,7 +239,7 @@ function StatusBike({ job }) {
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, background: 'var(--black)' }}
           />
         ) : (
-          <Photo name="dyno-pull.jpg" alt="Your bike on the dyno" sizes="(max-width: 660px) 100vw, 620px" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+          <Photo name="dyno-pull.jpg" alt="Thunderhorse shop photo of a motorcycle on the dyno" sizes="(max-width: 660px) 100vw, 620px" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
         )}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(15,15,20,0) 45%, rgba(15,15,20,0.85) 100%)', pointerEvents: 'none' }} />
         {showStream && (
@@ -350,12 +351,12 @@ function StatusNumbers({ job }) {
     <StatusCard label="The numbers" style={{ padding: 20 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, marginBottom: 14 }}>
         <StatusH2>The numbers</StatusH2>
-        <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 10.5, letterSpacing: '0.06em', color: 'var(--steel-500)' }}>SAE · REAR WHEEL</span>
+        <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 10.5, letterSpacing: '0.06em', color: 'var(--steel-500)' }}>SHOP RECORD</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', borderTop: '1px solid var(--ink-600)' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr 0.9fr', gap: 8, padding: '8px 0 6px', alignItems: 'baseline' }}>
           <span />
-          {['Baseline', 'Tuned', 'Gain'].map((h, i) => (
+          {['Baseline', 'Tuned', 'Change'].map((h, i) => (
             <span key={h} style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--steel-500)', textAlign: i === 2 ? 'right' : 'left' }}>{h}</span>
           ))}
         </div>
@@ -364,11 +365,11 @@ function StatusNumbers({ job }) {
             <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--steel-300)' }}>{label}</span>
             <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 16, color: 'var(--steel-400)' }}>{base || '—'}</span>
             <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 16, color: 'var(--red-400)' }}>{tuned || '—'}</span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 13, color: 'var(--green-500)', textAlign: 'right' }}>{gain || '—'}</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 13, color: +gain > 0 ? 'var(--green-500)' : 'var(--steel-300)', textAlign: 'right' }}>{gain || '—'}</span>
           </div>
         ))}
       </div>
-      <p style={{ margin: '12px 0 0', fontSize: 13, lineHeight: 1.5, color: 'var(--steel-400)' }}>You get the full dyno sheet at pickup — every pull, every trace. We&rsquo;ll walk you through exactly what we did and why.</p>
+      <p style={{ margin: '12px 0 0', fontSize: 13, lineHeight: 1.5, color: 'var(--steel-400)' }}>Ask us to walk you through the baseline and final runs on your dyno sheet.</p>
     </StatusCard>
   );
 }
@@ -412,8 +413,8 @@ function StatusContact({ go }) {
       <StatusH2>Questions? Talk to Rob.</StatusH2>
       <p style={{ margin: '4px 0 16px', fontSize: 14, lineHeight: 1.5, color: 'var(--steel-400)' }}>You&rsquo;ll get a text the second it&rsquo;s ready. Until then, this page is the truth.</p>
       <div style={{ display: 'flex', gap: 10 }}>
-        <div style={{ flex: 1, minHeight: 44 }}><Button variant="primary" size="lg" block onClick={() => window.open('tel:+16077038311')}>Call the shop</Button></div>
-        <div style={{ flex: 1, minHeight: 44 }}><Button variant="secondary" size="lg" block onClick={() => window.open('sms:+16077038311')}>Text us</Button></div>
+        <div style={{ flex: 1, minHeight: 44 }}><Button variant="primary" size="lg" block onClick={() => window.open('tel:+13155703288')}>Call the shop</Button></div>
+        <div style={{ flex: 1, minHeight: 44 }}><Button variant="secondary" size="lg" block onClick={() => window.open('sms:+13155703288')}>Text us</Button></div>
       </div>
       <div style={{ marginTop: 10 }}>
         <Button variant="ghost" size="md" block onClick={() => go('book')}>Book your next service</Button>
@@ -421,7 +422,7 @@ function StatusContact({ go }) {
       <div style={{ marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--ink-600)', display: 'flex', flexWrap: 'wrap', gap: '6px 24px', fontFamily: 'var(--font-mono)', fontSize: 11.5, letterSpacing: '0.03em', color: 'var(--steel-400)' }}>
         <span>609 COLUMBIA ST, UTICA NY</span>
         <span>TUE–FRI 9–6 · SAT 9–3</span>
-        <span>(607) 703-8311</span>
+        <span>(315) 570-3288</span>
       </div>
     </StatusCard>
   );
@@ -441,8 +442,8 @@ function StatusGate({ state }) {
       <h1 style={{ margin: '10px 0 6px', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'clamp(30px, 8vw, 40px)', lineHeight: 1.05, letterSpacing: '-0.01em', textTransform: 'uppercase', color: 'var(--white)' }}>{copy.title}</h1>
       <p style={{ margin: '0 0 18px', fontSize: 15, lineHeight: 1.55, color: 'var(--steel-300)' }}>{copy.sub}</p>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        <Button variant="primary" size="md" onClick={() => window.open('tel:+16077038311')}>Call (607) 703-8311</Button>
-        <Button variant="secondary" size="md" onClick={() => window.open('sms:+16077038311')}>Text the shop</Button>
+        <Button variant="primary" size="md" onClick={() => window.open('tel:+13155703288')}>Call (315) 570-3288</Button>
+        <Button variant="secondary" size="md" onClick={() => window.open('sms:+13155703288')}>Text the shop</Button>
       </div>
     </StatusCard>
   );
@@ -610,7 +611,7 @@ function Status({ go }) {
       <footer style={{ marginTop: 28 }}>
         <div style={{ maxWidth: 620, margin: '0 auto', padding: '0 18px 22px', display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center', textAlign: 'center' }}>
           <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 12, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--steel-400)' }}>No guesswork. No compromise. Just results.</span>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.05em', color: 'var(--steel-600)' }}>© 2026 THUNDERHORSE TUNING · DAWSON MOTORING LLC · UTICA, NY</span>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.05em', color: 'var(--steel-600)' }}>© 2026 THUNDERHORSE TUNING LLC · UTICA, NY</span>
         </div>
         <div style={{ height: 6, background: 'var(--hazard)' }} />
       </footer>

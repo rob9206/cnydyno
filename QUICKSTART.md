@@ -8,7 +8,7 @@ Your website is 100% ready to go live! Here's what we've prepared:
 - ✅ SEO optimization (robots.txt, sitemap.xml, meta tags)
 - ✅ Git repository initialized
 - ✅ Deployment configuration (netlify.toml)
-- ✅ Square booking integration already working
+- ✅ Booking requests via Netlify Forms
 
 ## 🎯 Easiest Way to Deploy (5 minutes)
 
@@ -121,7 +121,7 @@ After deployment, test:
 
 - [ ] Homepage loads correctly
 - [ ] All navigation links work
-- [ ] "Book Now" button opens Square booking
+- [ ] "Book Now" opens /book/ with the selected service
 - [ ] Phone number is clickable on mobile
 - [ ] Email link works
 - [ ] All sections scroll smoothly
