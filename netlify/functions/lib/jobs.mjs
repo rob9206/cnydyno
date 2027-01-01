@@ -12,12 +12,12 @@ export function jobKey(token) {
 /* Stage definitions per job type. Index into these with job.stage. */
 export const STAGES = {
   dyno: [
-    { label: 'Checked in', desc: 'Walk-around done, keys tagged, strapped into the queue.' },
-    { label: 'Baseline pulls', desc: 'Stock numbers on the drum before we touch anything.' },
-    { label: 'DynoAI modeling', desc: 'One WOT pull builds the full VE model — 98% cell coverage.' },
-    { label: 'Tune + verification pulls', desc: 'Corrected map flashed. AFR verified against target on the drum.' },
-    { label: 'Final quality check', desc: 'Heat cycle, decel check, throttle response, test ride.' },
-    { label: 'Ready for pickup', desc: 'Dyno sheet printed, paperwork ready. Come get it.' },
+    { label: 'Checked in', desc: 'Your bike is in the shop for tuning.' },
+    { label: 'Baseline pulls', desc: 'Record how the bike runs with its current setup.' },
+    { label: 'DynoAI modeling', desc: 'Review logged data and estimate VE in areas the pull did not sample.' },
+    { label: 'Tune + verification pulls', desc: 'Check calibration changes against follow-up dyno data.' },
+    { label: 'Final quality check', desc: 'Review the final runs and any remaining questions.' },
+    { label: 'Ready for pickup', desc: 'Contact the shop to arrange pickup and review your results.' },
   ],
   storage: [
     { label: 'Checked in', desc: 'Walk-around done, keys tagged, spot assigned.' },

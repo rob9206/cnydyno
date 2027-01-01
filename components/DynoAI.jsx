@@ -1,27 +1,37 @@
-/* DynoAI product page — stats, how it works, live VE calculator, business case. */
-function DynoAI({ go }) {
-  const { StatReadout, Card, CardTitle, Badge, Tabs } = window.DS;
-  const { isMobile } = useViewport();
-  const [audience, setAudience] = React.useState('Customers');
+/* DynoAI product page and standalone VE example. */
+function DynoAIRange({ id, label, value, min, max, step, onChange, unit = '' }) {
+  const displayValue = value.toFixed(1) + unit;
+  return (
+    <div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
+        <label htmlFor={id} style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--steel-200)' }}>{label}</label>
+        <span aria-hidden="true" style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 16, color: 'var(--red-300)' }}>{displayValue}</span>
+      </div>
+      <input id={id} type="range" min={min} max={max} step={step} value={value} aria-valuetext={displayValue}
+        onChange={(e) => {
+          const input = e.currentTarget;
+          const next = input.valueAsNumber;
+          if (Number.isFinite(next) && next >= min && next <= max && input.validity.valid) onChange(next);
+        }}
+        style={{ display: 'block', width: '100%', height: 44, margin: 0, accentColor: 'var(--red-400)', cursor: 'pointer' }} />
+    </div>
+  );
+}
 
-  // VE calculator state
+function DynoAI({ go }) {
+  const { Card, CardTitle } = window.DS;
+  const { isMobile } = useViewport();
   const [cur, setCur] = React.useState(85);
   const [target, setTarget] = React.useState(13.2);
   const [measured, setMeasured] = React.useState(14.5);
-  const correction = target / measured;
-  const newVE = cur * correction;
-  const lean = measured > target;
 
-  const Slider = ({ label, value, min, max, step, onChange, fmt }) => (
-    <div style={{ marginBottom: 16 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--steel-400)' }}>{label}</span>
-        <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 14, color: 'var(--red-400)' }}>{fmt ? fmt(value) : value}</span>
-      </div>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(parseFloat(e.target.value))}
-        style={{ width: '100%', accentColor: 'var(--red-500)', height: 4 }} />
-    </div>
-  );
+  // DynoAI v2.0.0 VE math uses the measured/target ratio with a default ±15% limit.
+  const ratio = measured / target;
+  const factor = Math.max(0.85, Math.min(1.15, ratio));
+  const status = measured === target ? 'On target' : measured > target ? 'Leaner than target' : 'Richer than target';
+  // Round only the displayed result, including exact half-tenths at the limits.
+  const result = (Math.round(cur * factor * 10 + 1e-9) / 10).toFixed(1);
+  const cardPad = isMobile ? '20px 18px' : '24px 26px';
 
   const sectionTitle = {
     fontFamily: 'var(--font-display)',
@@ -41,15 +51,16 @@ function DynoAI({ go }) {
           <div>
             <Eyebrow>Our Technology</Eyebrow>
             <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: isMobile ? '4rem' : '4.75rem', lineHeight: 0.95, textTransform: 'uppercase', color: 'var(--white)', margin: '10px 0 0' }}>Dyno<span style={{ color: 'var(--red-500)' }}>AI</span></h1>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: 15, color: 'var(--steel-300)', margin: '14px 0 0' }}>AI-Powered ECU Calibration. Built for the Real World.</p>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: 15, color: 'var(--steel-200)', margin: '16px 0 0' }}>How we use your bike’s dyno data</p>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: 18, lineHeight: 1.55, color: 'var(--steel-300)', maxWidth: 560, margin: '16px 0 0' }}>
-              Proprietary tuning software developed in-house. It uses <strong style={{ color: 'var(--bone)' }}>physics-based modeling and real-time data analysis</strong> to generate accurate VE tables from minimal dyno pulls — replacing the slow trial-and-error most shops still rely on.
+              A bike can pull hard at full throttle and still stumble at cruising speed. DynoAI helps our tuner see which engine speeds and loads we’ve tested and where to check next.
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginTop: 36, maxWidth: 480 }}>
-              <StatReadout label="VE accuracy · 1 WOT pull" value="97.5" unit="%" />
-              <StatReadout label="Less dyno time / bike" value="60-70" unit="%" tone="strong" />
-              <StatReadout label="More bikes / day" value="2-3x" tone="strong" />
-              <StatReadout label="VE cell coverage" value="98" unit="%" />
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, lineHeight: 1.55, color: 'var(--steel-300)', maxWidth: 540, margin: '14px 0 0' }}>
+              Each cell in a <strong style={{ color: 'var(--bone)' }}>volumetric efficiency (VE) map</strong> estimates how much air the engine draws in at a particular speed and load. The engine computer uses that value to calculate fuel delivery.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 24 }}>
+              <window.ShopLink variant="primary" href="/book/" iconLeft={<Ico n="Calendar" s={16} />}>Book a Tune</window.ShopLink>
+              <window.ShopLink variant="secondary" href="#ve-calculator">Try the VE calculator</window.ShopLink>
             </div>
           </div>
           <div style={{ position: 'relative', border: '1px solid var(--ink-600)', borderRadius: 'var(--radius-md)', overflow: 'hidden', boxShadow: '0 24px 60px -20px rgba(0,0,0,0.7), 0 0 0 1px rgba(209,10,17,0.18)' }}>
@@ -59,11 +70,11 @@ function DynoAI({ go }) {
               sizes={isMobile ? '100vw' : '(max-width: 1180px) 40vw, 420px'}
               loading="eager"
               fetchPriority="high"
-              style={{ display: 'block', width: '100%', height: 440, objectFit: 'cover', objectPosition: 'center 32%' }}
+              style={{ display: 'block', width: '100%', height: isMobile ? 300 : 440, objectFit: 'cover', objectPosition: 'center 32%' }}
             />
             <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: '28px 14px 11px', background: 'linear-gradient(transparent, rgba(8,8,12,0.92))', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--green-500)', boxShadow: '0 0 8px var(--green-500)' }} />
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, letterSpacing: '0.05em', color: 'var(--steel-200)' }}>DYNOAI · LIVE VE TABLE, RUNNING IN THE SHOP</span>
+              <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--red-500)', boxShadow: '0 0 8px var(--red-500)' }} />
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, letterSpacing: '0.05em', color: 'var(--steel-200)' }}>DYNOAI · VE MAP BY RPM AND LOAD</span>
             </div>
           </div>
         </div>
@@ -72,20 +83,20 @@ function DynoAI({ go }) {
       {/* HOW IT WORKS */}
       <Section>
         <Eyebrow>How it works</Eyebrow>
-        <h2 style={{ ...sectionTitle, marginBottom: 28 }}>Math &amp; data, not guesswork</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2,1fr)', gap: 16 }}>
+        <h2 style={{ ...sectionTitle, marginBottom: 28 }}>What happens on the dyno</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))', gap: 16 }}>
           {[
-            { n: '01', t: 'One-Pull Baseline™', d: 'A single wide-open-throttle pull captures AFR across the entire RPM range. DynoAI builds a physics model of how your engine breathes from that data alone.' },
-            { n: '02', t: 'AI-Generated VE Table', d: 'Instead of correcting only the cells you tested, DynoAI predicts and fills the entire VE table — including part-throttle and cruise cells most shops never touch.' },
-            { n: '03', t: 'Real-Time Safety', d: 'Every pull, DynoAI monitors knock, AFR deviation and torque. If something looks wrong, the pull aborts before your engine gets hurt.' },
-            { n: '04', t: 'Refine & Validate', d: '2–4 refinement pulls dial in the calibration. You get full dyno sheets, before/after numbers, and an explanation of every change.' },
+            { n: '01', t: 'Log the run', d: 'We record engine speed, load and air-fuel ratio (AFR). Those readings show which cells the bike visited and how the measured mixture compared with the target.' },
+            { n: '02', t: 'Identify gaps', d: 'DynoAI can estimate values for untested cells. A full map can still have gaps in the logged data. A wide-open throttle run alone leaves cruising conditions unverified.' },
+            { n: '03', t: 'Watch the readings', d: 'With compatible sensors and data channels, DynoAI can flag readings outside configured limits. The operator monitors the bike and decides when to stop a run.' },
+            { n: '04', t: 'Verify changes', d: 'The tuner reviews proposed changes and checks the mixture again under load. Your bike’s setup and the readings determine how many runs are needed.' },
           ].map((s) => (
-            <Card key={s.n} rail padding="22px 24px">
-              <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 26, color: 'var(--red-500)', lineHeight: 1 }}>{s.n}</span>
+            <Card key={s.n} rail padding={cardPad}>
+              <div style={{ display: 'flex', gap: isMobile ? 12 : 16, alignItems: 'flex-start' }}>
+                <span aria-hidden="true" style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 26, color: 'var(--red-500)', lineHeight: 1 }}>{s.n}</span>
                 <div>
                   <CardTitle>{s.t}</CardTitle>
-                  <p style={{ fontFamily: 'var(--font-body)', fontSize: 15, lineHeight: 1.5, color: 'var(--text-muted)', margin: '6px 0 0' }}>{s.d}</p>
+                  <p style={{ fontFamily: 'var(--font-body)', fontSize: 15, lineHeight: 1.5, color: 'var(--steel-600)', margin: '6px 0 0' }}>{s.d}</p>
                 </div>
               </div>
             </Card>
@@ -94,72 +105,56 @@ function DynoAI({ go }) {
       </Section>
 
       {/* VE CALCULATOR */}
-      <Section dark>
-        <Eyebrow>Try the VE calculator</Eyebrow>
-        <h2 style={{ ...sectionTitle, color: 'var(--white)', marginBottom: 24 }}>See VE correction in real time</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 16 }}>
-          <Card padding="24px 26px" style={{ background: 'var(--ink-800)', borderColor: 'var(--ink-600)' }}>
-            <Slider label="Current VE" value={cur} min={50} max={120} step={0.5} onChange={setCur} fmt={(v) => v + '%'} />
-            <Slider label="Target AFR" value={target} min={11} max={15} step={0.1} onChange={setTarget} fmt={(v) => v.toFixed(1)} />
-            <Slider label="Measured AFR" value={measured} min={11} max={16} step={0.1} onChange={setMeasured} fmt={(v) => v.toFixed(1)} />
-          </Card>
-          <Card padding="24px 26px" style={{ background: 'var(--black)', borderColor: 'var(--ink-600)' }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--steel-400)', marginBottom: 16 }}>The Math</div>
-            {[['Correction Factor', correction.toFixed(3)], ['Target ÷ Measured', `${target.toFixed(1)} / ${measured.toFixed(1)}`]].map(([k, v]) => (
-              <div key={k} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid var(--ink-700)' }}>
-                <span style={{ fontFamily: 'var(--font-body)', fontSize: 14, color: 'var(--steel-400)' }}>{k}</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 500, color: 'var(--bone)' }}>{v}</span>
-              </div>
-            ))}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', margin: '18px 0 14px' }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--steel-400)' }}>New VE</span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 34, color: 'var(--red-400)' }}>{newVE.toFixed(1)}%</span>
+      <Section dark id="ve-calculator" style={{ scrollMarginTop: 84 }}>
+        <Eyebrow>VE calculator · Demonstration only</Eyebrow>
+        <h2 style={{ ...sectionTitle, color: 'var(--white)' }}>Explore one cell in the map</h2>
+        <p style={{ maxWidth: 720, margin: '12px 0 24px', color: 'var(--steel-200)', lineHeight: 1.55 }}>
+          Move the sliders to see how a sample AFR reading changes the VE calculation. These example values are for learning only. Do not use them to tune your bike.
+        </p>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))', gap: 16 }}>
+          <Card padding={cardPad} style={{ background: 'var(--ink-800)', borderColor: 'var(--ink-600)' }}>
+            <div role="group" aria-label="Example VE and air-fuel ratios" style={{ display: 'grid', gap: 12 }}>
+              <DynoAIRange id="dynoai-ve" label="Current VE" value={cur} min={50} max={120} step={0.5} onChange={setCur} unit="%" />
+              <DynoAIRange id="dynoai-target" label="Target AFR" value={target} min={11} max={15} step={0.1} onChange={setTarget} />
+              <DynoAIRange id="dynoai-measured" label="Measured AFR" value={measured} min={11} max={16} step={0.1} onChange={setMeasured} />
             </div>
-            <Badge tone={lean ? 'warning' : 'info'} solid>{lean ? 'Running LEAN — add fuel' : 'Running RICH — pull fuel'}</Badge>
+          </Card>
+          <Card padding={cardPad} style={{ background: 'var(--black)', borderColor: 'var(--ink-600)' }}>
+            <div style={{ fontSize: 15, color: 'var(--steel-200)', lineHeight: 1.5 }}>
+              DynoAI divides measured AFR by target AFR. Its default ±15% limit keeps the correction factor between 0.85 and 1.15. Multiply current VE by that factor to get the example below.
+            </div>
+            <dl style={{ margin: '10px 0 14px' }}>
+              {[
+                ['dynoai-ratio', 'Measured ÷ target', ratio.toFixed(4)],
+                ['dynoai-factor', 'Correction factor', factor.toFixed(4)],
+              ].map(([id, label, value]) => (
+                <div key={id} style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4, padding: '8px 0', borderBottom: '1px solid var(--ink-600)' }}>
+                  <dt style={{ fontSize: 14, color: 'var(--steel-300)' }}>{label}</dt>
+                  <dd id={id} style={{ margin: 0, fontFamily: 'var(--font-mono)', fontSize: 15, color: 'var(--bone)' }}>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div role="status" aria-atomic="true">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 6 }}>
+                <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 14, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--steel-200)' }}>Example VE</span>
+                <span id="dynoai-result" style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 32, color: 'var(--red-300)' }}>{result}%</span>
+              </div>
+              <div id="dynoai-status" style={{ fontWeight: 600, color: 'var(--steel-200)' }}>{status}</div>
+              {Math.abs(factor - ratio) > 1e-9 && <div id="dynoai-limit" style={{ fontSize: 14, marginTop: 4, color: 'var(--amber-500)' }}>{ratio > 1 ? '+15%' : '−15%'} limit applied</div>}
+            </div>
           </Card>
         </div>
       </Section>
 
-      {/* BUSINESS CASE */}
       <Section>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16, marginBottom: 20 }}>
-          <div>
-            <Eyebrow>Who it’s for</Eyebrow>
-            <h2 style={sectionTitle}>The business case</h2>
-          </div>
-          <Tabs value={audience} onChange={setAudience} tabs={['Customers', 'Shops & Partners']} />
-        </div>
-        <Card padding="0" style={{ overflow: 'hidden' }}>
-          <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'var(--font-body)' }}>
-            <thead>
-              <tr style={{ background: 'var(--surface-sunken)' }}>
-                {['Metric', 'Traditional', 'With DynoAI'].map((h, i) => (
-                  <th key={h} style={{ textAlign: i === 0 ? 'left' : 'right', padding: '12px 20px', fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 12, letterSpacing: '0.08em', textTransform: 'uppercase', color: i === 2 ? 'var(--text-brand)' : 'var(--text-muted)' }}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ['Dyno pulls per tune', '15-20', '3-5'],
-                ['Time per tune', '5-6 hours', '2-3 hours'],
-                ['Bikes per day', '1-2', '2-3'],
-                ['VE map coverage', '~80%', '~98%'],
-                ['Result consistency', 'Operator-dependent', 'Repeatable, data-driven'],
-              ].map((r) => (
-                <tr key={r[0]} style={{ borderTop: '1px solid var(--divider)' }}>
-                  <td style={{ padding: '12px 20px', fontSize: 14, color: 'var(--text-body)' }}>{r[0]}</td>
-                  <td style={{ padding: '12px 20px', textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--text-muted)' }}>{r[1]}</td>
-                  <td style={{ padding: '12px 20px', textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 700, color: 'var(--text-strong)' }}>{r[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          </div>
-        </Card>
-        <div style={{ display: 'flex', gap: 14, marginTop: 24 }}>
-          <window.ShopLink variant="primary" size="lg" href="/book/" iconLeft={<Ico n="Calendar" s={18} />}>Book a Tune</window.ShopLink>
-          <window.ShopLink variant="secondary" size="lg" href={window.CONSULT_URL} target="_blank" rel="noopener noreferrer" iconRight={<Ico n="ArrowRight" s={18} />}>Schedule a Consultation</window.ShopLink>
+        <Eyebrow>Before your appointment</Eyebrow>
+        <h2 style={sectionTitle}>How does your bike ride?</h2>
+        <p style={{ maxWidth: 660, lineHeight: 1.55, margin: '12px 0 0', color: 'var(--steel-600)' }}>
+          Tell us your bike’s year, make, model and modifications. If it hesitates or surges, describe when you feel it. Details like a warm engine, steady highway speed or rolling on the throttle help us plan what to check.
+        </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 24 }}>
+          <window.ShopLink block={isMobile} variant="primary" size="lg" href="/book/" iconLeft={<Ico n="Calendar" s={18} />}>Book a Tune</window.ShopLink>
+          <window.ShopLink block={isMobile} variant="secondary" size="lg" href={window.CONSULT_URL} target="_blank" rel="noopener noreferrer" iconRight={<Ico n="ArrowRight" s={18} />}>Schedule a Consultation</window.ShopLink>
         </div>
       </Section>
     </div>

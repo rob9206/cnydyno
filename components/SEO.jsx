@@ -28,7 +28,7 @@ const PAGE_META = {
   },
   dynoai: {
     title: 'DynoAI Motorcycle ECU Calibration | Thunderhorse Tuning',
-    description: 'See how Rob Dawson uses DynoAI at our Utica shop to review air-fuel ratios, map fuel delivery and check your motorcycle on the dyno.',
+    description: 'See how we use DynoAI to review motorcycle logs, estimate volumetric efficiency and check the tune on the dyno. Try our VE calculator.',
     path: '/dynoai/',
   },
   book: {
@@ -37,14 +37,14 @@ const PAGE_META = {
     path: '/book/',
   },
   dyno: {
-    title: 'Dyno Results Dashboard | Thunderhorse Tuning',
-    description: 'Live dyno results — peak power, torque, AFR, and knock monitoring. Powered by DynoAI proprietary calibration software.',
+    title: 'How to Read a Dyno Sheet | Thunderhorse Tuning',
+    description: 'Learn how to read power, torque and air-fuel ratio on a motorcycle dyno sheet using an illustrated example.',
     path: '/dyno/',
     robots: 'noindex, nofollow',
   },
   status: {
     title: 'Live Tune Status | Thunderhorse Tuning',
-    description: 'Follow your bike live while it\u2019s on the dyno or in storage at Thunderhorse Tuning — stage by stage, pull by pull.',
+    description: 'Check shop updates on your motorcycle’s tuning or storage with your private status link.',
     path: '/status/',
     robots: 'noindex, nofollow',
   },
@@ -63,7 +63,7 @@ const LOCAL_BUSINESS_LD = {
   '@id': SITE_URL + '/#business',
   name: 'Thunderhorse Tuning',
   legalName: 'Thunderhorse Tuning LLC',
-  description: 'Precision V-twin motorcycle dyno tuning in Utica, NY. Harley-Davidson, Indian & Ducati specialists.',
+  description: 'Motorcycle dyno tuning and ECU calibration in Utica, NY, specializing in Harley-Davidson and Indian V-twins.',
   url: SITE_URL + '/',
   telephone: '+13155703288',
   email: 'dawsonmotoring@gmail.com',
@@ -106,7 +106,7 @@ const LOCAL_BUSINESS_LD = {
         itemOffered: {
           '@type': 'Service',
           name: 'Full Dyno Tune',
-          description: 'Custom ECU calibration via DynoAI — physics-based VE modeling, real-time knock/AFR monitoring, full dyno sheets included.',
+          description: 'In-house ECU calibration with a baseline run, DynoAI log review, follow-up dyno pulls and dyno sheets.',
           provider: { '@id': SITE_URL + '/#business' },
         },
         priceSpecification: {
@@ -120,7 +120,7 @@ const LOCAL_BUSINESS_LD = {
         itemOffered: {
           '@type': 'Service',
           name: 'Diagnostic & Tune Correction',
-          description: 'Identify and correct existing tune issues — AFR analysis, knock review, VE table correction.',
+          description: 'ECU scan, baseline dyno pull and review of available sensor data to investigate tuning issues.',
           provider: { '@id': SITE_URL + '/#business' },
         },
         priceSpecification: {
@@ -134,7 +134,7 @@ const LOCAL_BUSINESS_LD = {
         itemOffered: {
           '@type': 'Service',
           name: 'Performance Build Tuning',
-          description: 'Stage 1 through big bore, stroker and forced induction — quoted individually.',
+          description: 'Parts, installation and calibration for your motorcycle, quoted individually.',
           provider: { '@id': SITE_URL + '/#business' },
         },
       },
@@ -160,12 +160,12 @@ const SERVICES_FAQ_LD = {
     {
       '@type': 'Question',
       name: 'What should I bring to my tune appointment?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Bring the bike in mechanical good health, at least half a tank of fresh premium fuel, and a list of current mods (exhaust, intake, cams, displacement).' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Bring a mechanically sound bike, at least half a tank of fresh premium fuel, and a list of modifications. Include your tuner and any previous dyno sheets if you have them.' },
     },
     {
       '@type': 'Question',
       name: 'How long does a full dyno tune usually take?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Most sessions are 2–3 hours with DynoAI, depending on setup complexity and baseline condition. You leave with before/after dyno sheets.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Time depends on your bike, its current tune and any issues we find. Send us your year, make, model and modifications so we can estimate how much time to allow.' },
     },
     {
       '@type': 'Question',

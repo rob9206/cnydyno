@@ -18,7 +18,7 @@ Design System. Each route has its own `index.html` with fully rendered markup
 and per-route `<title>`, meta tags, Open Graph, Twitter Card, and JSON-LD
 structured data baked in at build time — so crawlers get complete content
 without executing JavaScript. The same React components hydrate client-side
-for interactivity (DynoAI VE calculator, booking form, dyno dashboard, SPA
+for interactivity (DynoAI VE calculator, booking form, dyno sheet guide, SPA
 navigation).
 
 ### Routes
@@ -26,11 +26,11 @@ navigation).
 | Path | Source | Notes |
 | --- | --- | --- |
 | `/` | `index.html` | Home (pre-rendered) |
-| `/services/` | `services/index.html` | Services & pricing (pre-rendered) |
-| `/dynoai/` | `dynoai/index.html` | DynoAI explainer + FAQ JSON-LD (pre-rendered) |
+| `/services/` | `services/index.html` | Services, pricing and FAQ JSON-LD (pre-rendered) |
+| `/dynoai/` | `dynoai/index.html` | DynoAI explainer and VE calculator (pre-rendered) |
 | `/book/` | `book/index.html` | Booking flow (pre-rendered) |
 | `/intake/` | `intake/index.html` | Pre-appointment intake form (standalone static page, `noindex`) |
-| `/dyno/` | `dyno/index.html` | Dyno results dashboard (pre-rendered, `robots.txt` disallows) |
+| `/dyno/` | `dyno/index.html` | Illustrated dyno sheet guide (pre-rendered, `noindex`) |
 | `/status/` | `status/index.html` | Live job status portal for customers (`noindex`, capability URL) |
 | `/status/admin/` | `status/admin/index.html` | Shop-side status console (`noindex`, admin key required) |
 | `/worth-the-drive/` | `worth-the-drive/index.html` | Legacy SEO landing page (301 to `/services/`) |
